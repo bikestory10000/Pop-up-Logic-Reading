@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pop-Up 독해형 논리 | Hate & Evolutionary Emotions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0f1019;
+    --bg-card: #161822;
+    --bg-card2: #1b1e2e;
+    --border: #252840;
+    --cyan: #00d2ff;
+    --gold: #ffd43b;
+    --coral: #ff6b6b;
+    --green: #51cf66;
+    --pink: #f783ac;
+    --purple: #b197fc;
+    --orange: #ffa94d;
+    --text: #ccc;
+    --text-dim: #555;
+    --text-bright: #eee;
+    --red-trans: #ff6b6b22;
+    --yellow-trans: #ffd43b18;
+    --green-trans: #51cf6618;
+    --pink-trans: #f783ac1a;
+    --purple-trans: #b197fc18;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; font-size: 15px;
+  }
+
+  .page-header { text-align: center; padding: 2.5rem 1.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .page-header .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--cyan); border: 1px solid rgba(0,210,255,0.3); padding: 4px 16px; border-radius: 99px;
+    margin-bottom: 10px; background: rgba(0,210,255,0.05);
+  }
+  .page-header h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-bright); margin-bottom: 6px; }
+  .page-header .sub { 
+    font-size: 0.85rem; font-weight: 500; color: var(--purple); 
+    background: rgba(177, 151, 252, 0.1); display: inline-block; padding: 2px 10px; border-radius: 4px;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 18px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; font-size: 0.72rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; color: #999; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .sent-block {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 24px; margin-bottom: 16px; position: relative;
+  }
+  .sent-num {
+    position: absolute; top: -12px; left: 20px; width: 28px; height: 28px;
+    background: var(--cyan); color: var(--bg); font-weight: 900; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  }
+
+  .grammar-notes { margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .g-note {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem;
+    padding: 3px 10px; border-radius: 6px; font-weight: 500;
+  }
+  .g-note.red { background: var(--red-trans); color: var(--coral); }
+  .g-note.gold { background: var(--yellow-trans); color: var(--gold); }
+  .g-note.green { background: var(--green-trans); color: var(--green); }
+  .g-note.pink { background: var(--pink-trans); color: var(--pink); }
+  .g-note.purple { background: var(--purple-trans); color: var(--purple); }
+
+  .special-vocab {
+    margin: 10px 0 15px; padding: 12px; background: rgba(255, 212, 59, 0.05); border: 1px solid rgba(255, 212, 59, 0.2); border-radius: 8px;
+  }
+  .vocab-title { font-weight: 700; color: var(--gold); font-size: 0.82rem; margin-bottom: 4px; display: block; }
+  .vocab-desc { font-size: 0.78rem; color: #bbb; line-height: 1.5; }
+
+  .teacher-min-box {
+    background: linear-gradient(145deg, #1b1e2e, #161822);
+    border: 1px solid var(--cyan);
+    border-radius: 14px; padding: 24px 20px; margin-bottom: 24px; position: relative;
+  }
+  .teacher-min-title { font-size: 1.05rem; font-weight: 900; color: var(--cyan); margin-bottom: 12px; }
+  .teacher-min-content { font-size: 0.95rem; color: #ddd; line-height: 1.7; }
+  .teacher-min-content b { color: var(--gold); font-weight: 700; }
+
+  .slash-line { display: flex; flex-wrap: wrap; gap: 2px 0; margin-bottom: 4px; align-items: flex-end; }
+  .unit { display: inline-flex; flex-direction: column; align-items: center; margin-right: 4px; margin-bottom: 6px; }
+  .unit .eng { font-size: 1.02rem; color: var(--text-bright); line-height: 1.5; padding: 2px 4px; border-radius: 4px; white-space: nowrap; }
+  .unit .kor { font-size: 0.72rem; color: #888; line-height: 1.3; margin-top: 1px; white-space: nowrap; }
+
+  .eng.subj { color: var(--coral); border-bottom: 2px solid var(--coral); font-weight: 700; }
+  .eng.verb { color: var(--cyan); border-bottom: 2px solid var(--cyan); font-weight: 700; }
+  .eng.obj { color: var(--gold); border-bottom: 2px solid var(--gold); font-weight: 600; }
+  .eng.comp { color: var(--green); border-bottom: 2px solid var(--green); font-weight: 600; }
+  .eng.conj { background: rgba(247,131,172,0.15); color: var(--pink); font-weight: 600; border-radius: 4px; }
+  .eng.prep { color: #aaa; }
+  .eng.adv { color: var(--purple); }
+
+  .clause { display: inline-flex; flex-wrap: wrap; align-items: flex-end; position: relative; padding: 4px 6px 6px; margin: 4px 2px 6px; border-radius: 8px; gap: 2px 0; }
+  .clause-label { position: absolute; top: -10px; left: 8px; font-size: 0.6rem; font-weight: 700; padding: 0px 7px; border-radius: 4px; line-height: 1.5; z-index: 1; white-space: nowrap; }
+  .clause.noun-cl { background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.2); border-style: dashed; }
+  .clause.noun-cl > .clause-label { background: rgba(0, 210, 255, 0.15); color: var(--cyan); }
+  .clause.adj-cl { background: rgba(247, 131, 172, 0.06); border: 1px solid rgba(247, 131, 172, 0.2); border-style: dashed; }
+  .clause.adj-cl > .clause-label { background: rgba(247, 131, 172, 0.15); color: var(--pink); }
+
+  .parallel-inline { color: var(--green); font-weight: 800; font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; margin: 0 4px; }
+
+  .full-kor { margin-top: 10px; padding: 10px 14px; background: rgba(0,210,255,0.05); border-left: 3px solid var(--cyan); border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #9ab; line-height: 1.7; }
+  .full-kor::before { content: '해석'; display: inline-block; font-size: 0.65rem; font-weight: 700; color: var(--cyan); background: rgba(0,210,255,0.1); padding: 1px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+
+  .tree-v2 { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 15px; }
+  .tree-node { display: flex; align-items: stretch; gap: 10px; margin-bottom: 8px; }
+  .node-card { flex: 1; background: var(--bg-card2); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 10px 15px; display: flex; align-items: center; gap: 12px; }
+  .node-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; min-width: 45px; text-align: center; }
+  .node-tag.s { background: rgba(255,107,107,0.15); color: var(--coral); }
+  .node-tag.v { background: rgba(0,210,255,0.15); color: var(--cyan); }
+  .node-tag.o { background: rgba(255,212,59,0.15); color: var(--gold); }
+  .node-tag.c { background: rgba(81,207,102,0.15); color: var(--green); }
+  .node-tag.m { background: rgba(177,151,252,0.15); color: var(--purple); }
+  .node-text { font-size: 0.88rem; color: var(--text-bright); }
+  .indent-1 { margin-left: 30px; }
+
+  .footer { text-align: center; padding: 2rem 1rem; font-size: 0.65rem; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="tag">Evolutionary Psychology & Biology</div>
+  <h1>Evolutionary Root of Hate</h1>
+  <div class="sub">구문 분석 시리즈 | 민쌤영어</div>
+</div>
+
+<div class="container">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div> 주어 S</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div> 동사 V</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> 목적어 O</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> 보어 C</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div> 접속사/절</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> 수식어 M</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">①</div>
+  <div class="grammar-notes">
+    <span class="g-note pink">studying...: Scientists를 수식하는 형용사절 (who are 생략).</span>
+    <span class="g-note green">that절: found의 목적어 역할을 하는 명사절.</span>
+    <span class="g-note purple">instinctual emotions...: anger and fear와 동격 관계.</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">longer-term relative / instinctual</span>
+    <p class="vocab-desc"><b>longer-term relative:</b> 장기적인 친척(관계). <b>instinctual:</b> 본능적인.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">Scientists</span><span class="kor">과학자들은</span></div>
+    <div class="clause adj-cl">
+        <span class="clause-label">형용사절 (who are 생략)</span>
+        <div class="unit"><span class="eng verb">studying</span><span class="kor">연구하는</span></div>
+        <div class="unit"><span class="eng obj">the human brain and emotions</span><span class="kor">인간의 뇌와 감정을</span></div>
+    </div>
+    <div class="unit"><span class="eng verb">have found</span><span class="kor">발견해 왔다</span></div>
+    <div class="clause noun-cl">
+        <span class="clause-label">명사절 (O)</span>
+        <div class="unit"><span class="eng conj">that</span><span class="kor">~라는 것을</span></div>
+        <div class="unit"><span class="eng subj">hate</span><span class="kor">증오는</span></div>
+        <div class="unit"><span class="eng verb">is</span><span class="kor">~이다</span></div>
+        <div class="unit"><span class="eng comp">a close but longer-term relative</span><span class="kor">가깝지만 더 장기적인 친척(관계)</span></div>
+        <div class="unit"><span class="eng prep">of</span><span class="kor">~의</span></div>
+        <div class="parallel-inline">[전치사 뒤 명사 병렬 시작]</div>
+        <div class="unit"><span class="eng obj">anger and fear,</span><span class="kor">분노와 공포의,</span></div>
+        <div class="parallel-inline">[명사 병렬 종료]</div>
+        <div class="unit"><span class="eng comp">instinctual emotions [to avoid harm].</span><span class="kor">(동격) 해를 피하기 위한 본능적인 감정인.</span></div>
+    </div>
+  </div>
+  <div class="full-kor">인간의 뇌와 감정을 연구하는 과학자들은 증오가 해를 피하기 위한 본능적인 감정인 분노 및 공포와 가깝지만 더 장기적인 관계에 있다는 것을 발견했습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">Scientists [who are studying...]</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">have found</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">that hate is a close relative of anger and fear [명사절]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">②</div>
+  <div class="grammar-notes">
+    <span class="g-note red">left over...: emotions를 수식하는 형용사절 (which are 생략).</span>
+    <span class="g-note pink">that절: explained의 목적어 역할을 하는 명사절.</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">primitive / evolutionary / ancestor</span>
+    <p class="vocab-desc"><b>primitive:</b> 원시적인. <b>evolutionary:</b> 진화적인. <b>ancestor:</b> 조상.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng prep">In his book [The Dragons of Eden],</span><span class="kor">그의 저서 [에덴의 용]에서,</span></div>
+    <div class="unit"><span class="eng subj">the late Carl Sagan</span><span class="kor">고(故) 칼 세이건은</span></div>
+    <div class="unit"><span class="eng verb">explained</span><span class="kor">설명했다</span></div>
+    <div class="clause noun-cl">
+        <span class="clause-label">명사절 (O)</span>
+        <div class="unit"><span class="eng conj">that</span><span class="kor">~라는 것을</span></div>
+        <div class="unit"><span class="eng subj">anger and fear</span><span class="kor">분노와 공포는</span></div>
+        <div class="unit"><span class="eng verb">are</span><span class="kor">~이다</span></div>
+        <div class="unit"><span class="eng comp">primitive emotions</span><span class="kor">원시적인 감정들</span></div>
+        <div class="clause adj-cl">
+            <span class="clause-label">형용사절 (which are 생략)</span>
+            <div class="unit"><span class="eng verb">left over</span><span class="kor">남겨진</span></div>
+            <div class="unit"><span class="eng prep">from humanity's earliest evolutionary ancestors;</span><span class="kor">인류의 초기 진화적 조상들로부터;</span></div>
+        </div>
+    </div>
+    <div class="unit"><span class="eng adv">then,</span><span class="kor">그렇다면,</span></div>
+    <div class="unit"><span class="eng subj">hate</span><span class="kor">증오는</span></div>
+    <div class="unit"><span class="eng verb">is hardwired</span><span class="kor">내장되어(박혀) 있다</span></div>
+    <div class="unit"><span class="eng prep">into our brains.</span><span class="kor">우리의 뇌 속에.</span></div>
+  </div>
+  <div class="full-kor">고 칼 세이건은 저서 '에덴의 용'에서 분노와 공포가 인류의 아주 먼 진화적 조상으로부터 남겨진 원시적 감정이라고 설명했습니다. 그렇다면 증오는 우리 뇌에 박혀 있는 것입니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">the late Carl Sagan</span><span class="node-tag v">V</span><span class="node-text">explained</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">that anger and fear are primitive emotions [명사절]</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag conj">THEN</span><span class="node-text">(문장 연결)</span><span class="node-tag s">S2</span><span class="node-text">hate</span><span class="node-tag v">V2</span><span class="node-text">is hardwired</span></div></div>
+  </div>
+</div>
+
+
+<div class="sent-block">
+  <div class="special-vocab">
+    <div class="vocab-title">engross / traverse</div>
+    <p class="vocab-desc"><b>engross:</b> 몰두시키다, 열중하게 하다. <b>traverse:</b> 가로지르다, 횡단하다. (이번 문제의 오답 보기였지? 헷갈리지 말자!)</p>
+  </div>
+</div>
+
+<div class="footer">© English Lab 민쌤영어 · Pop-Up 독해형 논리 시리즈</div>
+
+</div>
+</body>
+</html>

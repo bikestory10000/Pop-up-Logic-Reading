@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pop-Up 독해형 논리 | Sugar & Profit Logic</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0f1019;
+    --bg-card: #161822;
+    --bg-card2: #1b1e2e;
+    --border: #252840;
+    --cyan: #00d2ff;
+    --gold: #ffd43b;
+    --coral: #ff6b6b;
+    --green: #51cf66;
+    --pink: #f783ac;
+    --purple: #b197fc;
+    --orange: #ffa94d;
+    --text: #ccc;
+    --text-dim: #555;
+    --text-bright: #eee;
+    --red-trans: #ff6b6b22;
+    --yellow-trans: #ffd43b18;
+    --green-trans: #51cf6618;
+    --pink-trans: #f783ac1a;
+    --purple-trans: #b197fc18;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; font-size: 15px;
+  }
+
+  .page-header { text-align: center; padding: 2.5rem 1.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .page-header .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--cyan); border: 1px solid rgba(0,210,255,0.3); padding: 4px 16px; border-radius: 99px;
+    margin-bottom: 10px; background: rgba(0,210,255,0.05);
+  }
+  .page-header h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-bright); margin-bottom: 6px; }
+  .page-header .sub { 
+    font-size: 0.85rem; font-weight: 500; color: var(--purple); 
+    background: rgba(177, 151, 252, 0.1); display: inline-block; padding: 2px 10px; border-radius: 4px;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 18px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; font-size: 0.72rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; color: #999; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .sent-block {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 24px; margin-bottom: 16px; position: relative;
+  }
+  .sent-num {
+    position: absolute; top: -12px; left: 20px; width: 28px; height: 28px;
+    background: var(--cyan); color: var(--bg); font-weight: 900; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  }
+
+  .special-vocab {
+    margin: 10px 0 15px; padding: 12px; background: rgba(255, 212, 59, 0.05); border: 1px solid rgba(255, 212, 59, 0.2); border-radius: 8px;
+  }
+  .vocab-title { font-weight: 700; color: var(--gold); font-size: 0.9rem; margin-bottom: 4px; display: block; }
+  .vocab-desc { font-size: 0.82rem; color: #bbb; line-height: 1.5; }
+
+  .teacher-min-box {
+    background: linear-gradient(145deg, #1b1e2e, #161822);
+    border: 1px solid var(--cyan);
+    border-radius: 14px; padding: 24px 20px; margin-bottom: 24px; position: relative;
+  }
+  .teacher-min-title { font-size: 1.05rem; font-weight: 900; color: var(--cyan); margin-bottom: 12px; }
+  .teacher-min-content { font-size: 0.95rem; color: #ddd; line-height: 1.7; }
+  .teacher-min-content b { color: var(--gold); font-weight: 700; }
+
+  .slash-line { display: flex; flex-wrap: wrap; gap: 2px 0; margin-bottom: 4px; align-items: flex-end; }
+  .unit { display: inline-flex; flex-direction: column; align-items: center; margin-right: 4px; margin-bottom: 6px; }
+  .unit .eng { font-size: 1.02rem; color: var(--text-bright); line-height: 1.5; padding: 2px 4px; border-radius: 4px; white-space: nowrap; }
+  .unit .kor { font-size: 0.72rem; color: #888; line-height: 1.3; margin-top: 1px; white-space: nowrap; }
+
+  .eng.subj { color: var(--coral); border-bottom: 2px solid var(--coral); font-weight: 700; }
+  .eng.verb { color: var(--cyan); border-bottom: 2px solid var(--cyan); font-weight: 700; }
+  .eng.obj { color: var(--gold); border-bottom: 2px solid var(--gold); font-weight: 600; }
+  .eng.comp { color: var(--green); border-bottom: 2px solid var(--green); font-weight: 600; }
+  .eng.conj { background: rgba(247,131,172,0.15); color: var(--pink); font-weight: 600; border-radius: 4px; }
+  .eng.prep { color: #aaa; }
+  .eng.adv { color: var(--purple); }
+
+  .clause { display: inline-flex; flex-wrap: wrap; align-items: flex-end; position: relative; padding: 4px 6px 6px; margin: 4px 2px 6px; border-radius: 8px; gap: 2px 0; }
+  .clause-label { position: absolute; top: -10px; left: 8px; font-size: 0.6rem; font-weight: 700; padding: 0px 7px; border-radius: 4px; line-height: 1.5; z-index: 1; white-space: nowrap; }
+  .clause.noun-cl { background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.2); border-style: dashed; }
+  .clause.noun-cl > .clause-label { background: rgba(0, 210, 255, 0.15); color: var(--cyan); }
+  .clause.adj-cl { background: rgba(247, 131, 172, 0.06); border: 1px solid rgba(247, 131, 172, 0.2); border-style: dashed; }
+  .clause.adj-cl > .clause-label { background: rgba(247, 131, 172, 0.15); color: var(--pink); }
+
+  .parallel-inline { color: var(--green); font-weight: 800; font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; margin: 0 4px; }
+
+  .full-kor { margin-top: 10px; padding: 10px 14px; background: rgba(0,210,255,0.05); border-left: 3px solid var(--cyan); border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #9ab; line-height: 1.7; }
+  .full-kor::before { content: '해석'; display: inline-block; font-size: 0.65rem; font-weight: 700; color: var(--cyan); background: rgba(0,210,255,0.1); padding: 1px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+
+  .tree-v2 { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 15px; }
+  .tree-node { display: flex; align-items: stretch; gap: 10px; margin-bottom: 8px; }
+  .node-card { flex: 1; background: var(--bg-card2); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 10px 15px; display: flex; align-items: center; gap: 12px; }
+  .node-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; min-width: 45px; text-align: center; }
+  .node-tag.s { background: rgba(255,107,107,0.15); color: var(--coral); }
+  .node-tag.v { background: rgba(0,210,255,0.15); color: var(--cyan); }
+  .node-tag.o { background: rgba(255,212,59,0.15); color: var(--gold); }
+  .node-tag.c { background: rgba(81,207,102,0.15); color: var(--green); }
+  .node-tag.m { background: rgba(177,151,252,0.15); color: var(--purple); }
+  .node-text { font-size: 0.88rem; color: var(--text-bright); }
+  .indent-1 { margin-left: 30px; }
+
+  .footer { text-align: center; padding: 2rem 1rem; font-size: 0.65rem; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="tag">Food Industry & Profit Logic</div>
+  <h1>The Sugar Trap: Why It's Everywhere</h1>
+  <div class="sub">구문 분석 시리즈 | 민쌤영어</div>
+</div>
+
+<div class="container">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div> 주어 S</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div> 동사 V</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> 목적어 O</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> 보어 C</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div> 접속사/절</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> 수식어 M</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">1</div>
+  <div class="grammar-notes">
+    <span class="g-note red">Having sugar: 동명사구 주어 (~하는 것).</span>
+    <span class="g-note pink">which generates: 앞 절 전체를 선행사로 받는 관계대명사 계속적 용법.</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">ingredient</span>
+    <p class="vocab-desc"><b>ingredient:</b> 재료, 성분.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng adv">Therefore,</span><span class="kor">그러므로,</span></div>
+    <div class="unit"><span class="eng subj">having sugar</span><span class="kor">설탕을 넣는 것은</span></div>
+    <div class="unit"><span class="eng prep">as an ingredient</span><span class="kor">[ 재료로서 ],</span></div>
+    <div class="unit"><span class="eng verb">is</span><span class="kor">~이다</span></div>
+    <div class="unit"><span class="eng comp">a reliable way</span><span class="kor">확실한 방법</span></div>
+    <div class="unit"><span class="eng prep">of getting people</span><span class="kor">[ 사람들을 ~하게 만드는 것의 ]</span></div>
+    <div class="parallel-inline">[ get의 목적보어 병렬 시작 ]</div>
+    <div class="unit"><span class="eng verb">1. to eat more,</span><span class="kor">1. 더 많이 먹게 하고,</span></div>
+    <div class="unit"><span class="eng conj">and</span><span class="kor">그리고</span></div>
+    <div class="unit"><span class="eng verb">2. buy more,</span><span class="kor">2. 더 많이 사게 하는,</span></div>
+    <div class="parallel-inline">[ 병렬 종료 ]</div>
+    <div class="unit"><span class="eng prep">of something</span><span class="kor">[ 무언가를 ]</span></div>
+    <div class="unit"><span class="eng adv">than they otherwise would,</span><span class="kor">그들이 그렇지 않았을 때 그랬을 것보다,</span></div>
+    <div class="clause adj-cl">
+        <span class="clause-label">형용사절 (계속적 용법)</span>
+        <div class="unit"><span class="eng conj">which</span><span class="kor">그리고 그것은</span></div>
+        <div class="unit"><span class="eng verb">generates</span><span class="kor">발생시킨다</span></div>
+        <div class="unit"><span class="eng obj">more profits</span><span class="kor">더 많은 이익을</span></div>
+        <div class="unit"><span class="eng prep">for the maker.</span><span class="kor">[ 제조업자를 위해 ].</span></div>
+    </div>
+  </div>
+  <div class="full-kor">그러므로 설탕을 재료로 사용하는 것은 사람들이 그렇지 않았을 때보다 무언가를 더 많이 먹고 더 많이 사게 만드는 확실한 방법이며, 이는 제조업자에게 더 많은 이익을 가져다줍니다.</div>
+
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">having sugar [as an ingredient]</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">is (be동사)</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag c">C</span><span class="node-text">a reliable way [of getting...]</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag m">M</span><span class="node-text">which generates more profits... (형용사절)</span></div></div>
+  </div>
+</div>
+
+<div class="teacher-min-box">
+  <div class="teacher-min-title">[ 민샘 원포인트 해설 ] ingredient 어원 뽀개기</div>
+  <div class="teacher-min-content">
+    애들아, <b>ingredient</b>라는 단어가 그냥 '재료'라고만 외우면 재미없지? 어원을 알면 절대 안 까먹어!<br><br>
+    이 단어는 <b>in(안으로) + gradi(걷다, 가다)</b>가 합쳐진 거야. <br>
+    전체 시스템이나 음식 <b>'안으로(in)' '걸어 들어가는(gradi)'</b> 녀석들이니까, 결국 구성 요소나 성분, 재료라는 뜻이 된 거지! <br><br>
+    
+    <br>
+    참고로 <b>grade(등급, 단계)</b>나 <b>gradual(점진적인)</b> 같은 단어들도 이 <b>gradi(걷다, 단계)</b>에서 나온 사촌들이란다. "한 단계씩 안으로 들어가는 재료들"이라고 연상해봐. 편입 어휘 정복은 시간문제야!
+  </div>
+</div>
+
+<div class="footer">© English Lab 민쌤영어 · Pop-Up 독해형 논리 시리즈</div>
+
+</div>
+</body>
+</html>

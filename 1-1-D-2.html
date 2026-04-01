@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pop-Up 독해형 논리 | Rachel Carson & Human-Nature Dualism</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0f1019;
+    --bg-card: #161822;
+    --bg-card2: #1b1e2e;
+    --border: #252840;
+    --cyan: #00d2ff;
+    --gold: #ffd43b;
+    --coral: #ff6b6b;
+    --green: #51cf66;
+    --pink: #f783ac;
+    --purple: #b197fc;
+    --orange: #ffa94d;
+    --text: #ccc;
+    --text-dim: #555;
+    --text-bright: #eee;
+    --red-trans: #ff6b6b22;
+    --yellow-trans: #ffd43b18;
+    --green-trans: #51cf6618;
+    --pink-trans: #f783ac1a;
+    --purple-trans: #b197fc18;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; font-size: 15px;
+  }
+
+  .page-header { text-align: center; padding: 2.5rem 1.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .page-header .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--cyan); border: 1px solid rgba(0,210,255,0.3); padding: 4px 16px; border-radius: 99px;
+    margin-bottom: 10px; background: rgba(0,210,255,0.05);
+  }
+  .page-header h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-bright); margin-bottom: 6px; }
+  .page-header .sub { 
+    font-size: 0.85rem; font-weight: 500; color: var(--purple); 
+    background: rgba(177, 151, 252, 0.1); display: inline-block; padding: 2px 10px; border-radius: 4px;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 18px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; font-size: 0.72rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; color: #999; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .sent-block {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 24px; margin-bottom: 16px; position: relative;
+  }
+  .sent-num {
+    position: absolute; top: -12px; left: 20px; width: 28px; height: 28px;
+    background: var(--cyan); color: var(--bg); font-weight: 900; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  }
+
+  .grammar-notes { margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .g-note {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem;
+    padding: 3px 10px; border-radius: 6px; font-weight: 500;
+  }
+  .g-note.red { background: var(--red-trans); color: var(--coral); }
+  .g-note.gold { background: var(--yellow-trans); color: var(--gold); }
+  .g-note.green { background: var(--green-trans); color: var(--green); }
+  .g-note.pink { background: var(--pink-trans); color: var(--pink); }
+  .g-note.purple { background: var(--purple-trans); color: var(--purple); }
+
+  .special-vocab {
+    margin: 10px 0 15px; padding: 12px; background: rgba(255, 212, 59, 0.05); border: 1px solid rgba(255, 212, 59, 0.2); border-radius: 8px;
+  }
+  .vocab-title { font-weight: 700; color: var(--gold); font-size: 0.82rem; margin-bottom: 4px; display: block; }
+  .vocab-desc { font-size: 0.78rem; color: #bbb; line-height: 1.5; }
+
+  .teacher-min-box {
+    background: linear-gradient(145deg, #1b1e2e, #161822);
+    border: 1px solid var(--cyan);
+    border-radius: 14px; padding: 24px 20px; margin-bottom: 24px; position: relative;
+  }
+  .teacher-min-title { font-size: 1.05rem; font-weight: 900; color: var(--cyan); margin-bottom: 12px; }
+  .teacher-min-content { font-size: 0.95rem; color: #ddd; line-height: 1.7; }
+  .teacher-min-content b { color: var(--gold); font-weight: 700; }
+
+  .slash-line { display: flex; flex-wrap: wrap; gap: 2px 0; margin-bottom: 4px; align-items: flex-end; }
+  .unit { display: inline-flex; flex-direction: column; align-items: center; margin-right: 4px; margin-bottom: 6px; }
+  .unit .eng { font-size: 1.02rem; color: var(--text-bright); line-height: 1.5; padding: 2px 4px; border-radius: 4px; white-space: nowrap; }
+  .unit .kor { font-size: 0.72rem; color: #888; line-height: 1.3; margin-top: 1px; white-space: nowrap; }
+
+  .eng.subj { color: var(--coral); border-bottom: 2px solid var(--coral); font-weight: 700; }
+  .eng.verb { color: var(--cyan); border-bottom: 2px solid var(--cyan); font-weight: 700; }
+  .eng.obj { color: var(--gold); border-bottom: 2px solid var(--gold); font-weight: 600; }
+  .eng.comp { color: var(--green); border-bottom: 2px solid var(--green); font-weight: 600; }
+  .eng.conj { background: rgba(247,131,172,0.15); color: var(--pink); font-weight: 600; border-radius: 4px; }
+  .eng.prep { color: #aaa; }
+  .eng.adv { color: var(--purple); }
+
+  .clause { display: inline-flex; flex-wrap: wrap; align-items: flex-end; position: relative; padding: 4px 6px 6px; margin: 4px 2px 6px; border-radius: 8px; gap: 2px 0; }
+  .clause-label { position: absolute; top: -10px; left: 8px; font-size: 0.6rem; font-weight: 700; padding: 0px 7px; border-radius: 4px; line-height: 1.5; z-index: 1; white-space: nowrap; }
+  .clause.noun-cl { background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.2); border-style: dashed; }
+  .clause.noun-cl > .clause-label { background: rgba(0, 210, 255, 0.15); color: var(--cyan); }
+  .clause.adj-cl { background: rgba(247, 131, 172, 0.06); border: 1px solid rgba(247, 131, 172, 0.2); border-style: dashed; }
+  .clause.adj-cl > .clause-label { background: rgba(247, 131, 172, 0.15); color: var(--pink); }
+  .clause.adv-cl { background: rgba(177, 151, 252, 0.06); border: 1px solid rgba(177, 151, 252, 0.2); border-style: dashed; }
+  .clause.adv-cl > .clause-label { background: rgba(177, 151, 252, 0.15); color: var(--purple); }
+
+  .parallel-inline { color: var(--green); font-weight: 800; font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; margin: 0 4px; }
+
+  .full-kor { margin-top: 10px; padding: 10px 14px; background: rgba(0,210,255,0.05); border-left: 3px solid var(--cyan); border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #9ab; line-height: 1.7; }
+  .full-kor::before { content: '해석'; display: inline-block; font-size: 0.65rem; font-weight: 700; color: var(--cyan); background: rgba(0,210,255,0.1); padding: 1px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+
+  .footer { text-align: center; padding: 2rem 1rem; font-size: 0.65rem; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="tag">Philosophy & Environment</div>
+  <h1>Beyond the Human-Nature Dualism</h1>
+  <div class="sub">구문 분석 시리즈 | 민쌤영어</div>
+</div>
+
+<div class="container">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div> 주어 S</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div> 동사 V</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> 목적어 O</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> 보어 C</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div> 접속사/절</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> 수식어 M</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">1</div>
+  <div class="special-vocab">
+    <span class="vocab-title">question / dualism</span>
+    <p class="vocab-desc"><b>question:</b> (타동사) 의문을 제기하다, 의심하다. <b>dualism:</b> 이원론.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">Rachel Carson</span><span class="kor">레이첼 카슨은</span></div>
+    <div class="unit"><span class="eng verb">questioned</span><span class="kor">의문을 제기했다</span></div>
+    <div class="unit"><span class="eng obj">human being / nature dualism.</span><span class="kor">[ 인간 / 자연 이원론에 ].</span></div>
+  </div>
+  <div class="full-kor">레이첼 카슨은 인간과 자연을 별개로 보는 이원론에 의문을 제기했습니다.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">2</div>
+  <div class="grammar-notes">
+    <span class="g-note purple">Whatever airs we might give ourselves: 양보의 부사절 (복합관계형용사).</span>
+    <span class="g-note red">not distinct from: "~와 별개가 아닌" (상태).</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">give oneself airs</span>
+    <p class="vocab-desc"><b>give oneself airs:</b> 거드름을 피우다, 뽐내다, 잘난 체하다.</p>
+  </div>
+  <div class="slash-line">
+    <div class="clause adv-cl">
+        <span class="clause-label">부사절 (양보)</span>
+        <div class="unit"><span class="eng conj">Whatever airs</span><span class="kor">어떤 거드름(태도)을</span></div>
+        <div class="unit"><span class="eng subj">we</span><span class="kor">우리가</span></div>
+        <div class="unit"><span class="eng verb">might give</span><span class="kor">피울지라도</span></div>
+        <div class="unit"><span class="eng obj">ourselves,</span><span class="kor">우리 자신에게,</span></div>
+    </div>
+    <div class="unit"><span class="eng subj">"we"</span><span class="kor">"우리"는</span></div>
+    <div class="unit"><span class="eng verb">were not</span><span class="kor">~가 아니었다</span></div>
+    <div class="unit"><span class="eng comp">distinct</span><span class="kor">별개인(구분되는)</span></div>
+    <div class="unit"><span class="eng prep">from "it":</span><span class="kor">[ "그것"(자연)으로부터 ]:</span></div>
+  </div>
+  <div class="full-kor">우리가 아무리 잘난 체를 할지라도, "우리"는 "자연"과 별개의 존재가 아니었습니다.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">3</div>
+  <div class="grammar-notes">
+    <span class="g-note red">V병렬: were(V1) and could live(V2).</span>
+    <span class="g-note green">part of it: 주격 보어.</span>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">We</span><span class="kor">우리는</span></div>
+    <div class="parallel-inline">[ 동사 병렬 시작 ]</div>
+    <div class="unit"><span class="eng verb">1. were</span><span class="kor">1. ~였다</span></div>
+    <div class="unit"><span class="eng comp">part [ of it ],</span><span class="kor">일부 [ 그것의 ],</span></div>
+    <div class="unit"><span class="eng conj">and</span><span class="kor">그리고</span></div>
+    <div class="unit"><span class="eng verb">2. could live</span><span class="kor">2. 살 수 있었다</span></div>
+    <div class="parallel-inline">[ 병렬 종료 ]</div>
+    <div class="unit"><span class="eng adv">only</span><span class="kor">오직</span></div>
+    <div class="unit"><span class="eng prep">inside it.</span><span class="kor">[ 그것 안에서만 ].</span></div>
+  </div>
+  <div class="full-kor">우리는 자연의 일부였으며, 오직 그 안에서만 살 수 있었습니다.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">4</div>
+  <div class="grammar-notes">
+    <span class="g-note pink">To think otherwise: 명사적 용법 (주어).</span>
+    <span class="g-note red">otherwise: "다르게, 그렇지 않게" (부사).</span>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">To think</span><span class="kor">생각하는 것은</span></div>
+    <div class="unit"><span class="eng adv">otherwise</span><span class="kor">이와 다르게(반대로)</span></div>
+    <div class="unit"><span class="eng verb">was</span><span class="kor">~였다</span></div>
+    <div class="unit"><span class="eng comp">self-destructive.</span><span class="kor">자기 파괴적인.</span></div>
+  </div>
+  <div class="full-kor">이와 다르게(우리가 자연과 별개라고) 생각하는 것은 자기 파괴적이었습니다.</div>
+</div>
+
+<div class="teacher-min-box">
+  <div class="teacher-min-title">[ 민샘 원포인트 해설 ] Dualism(이원론) 배경지식 뽀개기</div>
+  <div class="teacher-min-content">
+    애들아, <b>Dualism(이원론)</b> 하면 무조건 <b>데카르트(René Descartes)</b> 형님을 떠올려야 돼! <br>
+    이 형님이 "나는 생각한다, 고로 존재한다"라고 하면서 <b>'정신(Mind)'</b>과 <b>'육체(Body)'</b>를 완전히 딱! 나눠버렸거든. <br><br>
+    이게 확장되어서 서구 철학에서는 <b>'인간(이성)'</b>과 <b>'자연(물질)'</b>을 분리해서 보기 시작했어. 인간은 지배하는 주체, 자연은 지배받는 대상! 근데 레이첼 카슨 누님은 "야! 인간도 결국 자연 시스템 안의 일부일 뿐이야!"라고 반기를 든 거지. 배경지식 하나로 지문이 훤히 보이지?
+  </div>
+</div>
+
+<div class="teacher-min-box">
+  <div class="teacher-min-title">[ 민샘 원포인트 해설 ] Whatever 정복: 명사절 vs 부사절</div>
+  <div class="teacher-min-content">
+    <b>Whatever</b>가 나오면 당황하지 말고 딱 두 가지만 기억해!<br><br>
+    1. <b>복합관계대명사 (~하는 무엇이든)</b><br>
+    - <b>명사절:</b> "Anything that"으로 바꿔 쓸 수 있어. 문장에서 주/목/보 역할을 하지.<br>
+    - <b>부사절:</b> "No matter what"으로 바꿔. "~이 무엇이라 할지라도"라고 해석해!<br><br>
+    2. <b>복합관계형용사 (Whatever + 명사)</b><br>
+    - 오늘 지문처럼 뒤에 <b>Airs(거드름)</b>라는 명사를 달고 나올 때야!<br>
+    - <b>명사절:</b> "Any airs that..." (우리가 피우는 어떤 거드름이라도)<br>
+    - <b>부사절:</b> "No matter what airs..." (어떤 거드름을 피울지라도)<br><br>
+    <b>구별법:</b> 콤마(,) 찍고 문장이 새로 시작되면 99.9% <b>부사절(양보)</b>이야! 오늘 지문도 부사절로 쓰여서 "어떤 허세를 부릴지라도"라고 해석하면 베스트!
+  </div>
+</div>
+
+<div class="footer">© English Lab 민쌤영어 · Pop-Up 독해형 논리 시리즈</div>
+
+</div>
+</body>
+</html>

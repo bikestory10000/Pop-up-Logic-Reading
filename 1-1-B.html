@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pop-Up 독해형 논리 | Sukmyung Women's Univ. Idioms</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0f1019;
+    --bg-card: #161822;
+    --bg-card2: #1b1e2e;
+    --border: #252840;
+    --cyan: #00d2ff;
+    --gold: #ffd43b;
+    --coral: #ff6b6b;
+    --green: #51cf66;
+    --pink: #f783ac;
+    --purple: #b197fc;
+    --orange: #ffa94d;
+    --text: #ccc;
+    --text-dim: #555;
+    --text-bright: #eee;
+    --red-trans: #ff6b6b22;
+    --yellow-trans: #ffd43b18;
+    --green-trans: #51cf6618;
+    --pink-trans: #f783ac1a;
+    --purple-trans: #b197fc18;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; font-size: 15px;
+  }
+
+  .page-header { text-align: center; padding: 2.5rem 1.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .page-header .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--cyan); border: 1px solid rgba(0,210,255,0.3); padding: 4px 16px; border-radius: 99px;
+    margin-bottom: 10px; background: rgba(0,210,255,0.05);
+  }
+  .page-header h1 { font-size: 1.6rem; font-weight: 900; color: var(--text-bright); margin-bottom: 6px; }
+  .page-header .sub { 
+    font-size: 0.85rem; font-weight: 500; color: var(--purple); 
+    background: rgba(177, 151, 252, 0.1); display: inline-block; padding: 2px 10px; border-radius: 4px;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 18px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; font-size: 0.72rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; color: #999; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .sent-block {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 24px; margin-bottom: 16px; position: relative;
+  }
+  .sent-num {
+    position: absolute; top: -12px; left: 20px; width: 28px; height: 28px;
+    background: var(--cyan); color: var(--bg); font-weight: 900; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  }
+
+  .grammar-notes { margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .g-note {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem;
+    padding: 3px 10px; border-radius: 6px; font-weight: 500;
+  }
+  .g-note.red { background: var(--red-trans); color: var(--coral); }
+  .g-note.gold { background: var(--yellow-trans); color: var(--gold); }
+  .g-note.green { background: var(--green-trans); color: var(--green); }
+  .g-note.pink { background: var(--pink-trans); color: var(--pink); }
+  .g-note.purple { background: var(--purple-trans); color: var(--purple); }
+
+  .special-vocab {
+    margin: 10px 0 15px; padding: 12px; background: rgba(255, 212, 59, 0.05); border: 1px solid rgba(255, 212, 59, 0.2); border-radius: 8px;
+  }
+  .vocab-title { font-weight: 700; color: var(--gold); font-size: 0.82rem; margin-bottom: 4px; display: block; }
+  .vocab-desc { font-size: 0.78rem; color: #bbb; line-height: 1.5; }
+
+  .teacher-min-box {
+    background: linear-gradient(145deg, #1b1e2e, #161822);
+    border: 1px solid var(--cyan);
+    border-radius: 14px; padding: 24px 20px; margin-bottom: 24px; position: relative;
+  }
+  .teacher-min-title { font-size: 1.05rem; font-weight: 900; color: var(--cyan); margin-bottom: 12px; }
+  .teacher-min-content { font-size: 0.95rem; color: #ddd; line-height: 1.7; }
+  .teacher-min-content b { color: var(--gold); font-weight: 700; }
+
+  .slash-line { display: flex; flex-wrap: wrap; gap: 2px 0; margin-bottom: 4px; align-items: flex-end; }
+  .unit { display: inline-flex; flex-direction: column; align-items: center; margin-right: 4px; margin-bottom: 6px; }
+  .unit .eng { font-size: 1.02rem; color: var(--text-bright); line-height: 1.5; padding: 2px 4px; border-radius: 4px; white-space: nowrap; }
+  .unit .kor { font-size: 0.72rem; color: #888; line-height: 1.3; margin-top: 1px; white-space: nowrap; }
+
+  .eng.subj { color: var(--coral); border-bottom: 2px solid var(--coral); font-weight: 700; }
+  .eng.verb { color: var(--cyan); border-bottom: 2px solid var(--cyan); font-weight: 700; }
+  .eng.obj { color: var(--gold); border-bottom: 2px solid var(--gold); font-weight: 600; }
+  .eng.comp { color: var(--green); border-bottom: 2px solid var(--green); font-weight: 600; }
+  .eng.conj { background: rgba(247,131,172,0.15); color: var(--pink); font-weight: 600; border-radius: 4px; }
+  .eng.prep { color: #aaa; }
+  .eng.adv { color: var(--purple); }
+
+  .clause { display: inline-flex; flex-wrap: wrap; align-items: flex-end; position: relative; padding: 4px 6px 6px; margin: 4px 2px 6px; border-radius: 8px; gap: 2px 0; }
+  .clause-label { position: absolute; top: -10px; left: 8px; font-size: 0.6rem; font-weight: 700; padding: 0px 7px; border-radius: 4px; line-height: 1.5; z-index: 1; white-space: nowrap; }
+  .clause.noun-cl { background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.2); border-style: dashed; }
+  .clause.noun-cl > .clause-label { background: rgba(0, 210, 255, 0.15); color: var(--cyan); }
+  .clause.adj-cl { background: rgba(247, 131, 172, 0.06); border: 1px solid rgba(247, 131, 172, 0.2); border-style: dashed; }
+  .clause.adj-cl > .clause-label { background: rgba(247, 131, 172, 0.15); color: var(--pink); }
+
+  .full-kor { margin-top: 10px; padding: 10px 14px; background: rgba(0,210,255,0.05); border-left: 3px solid var(--cyan); border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #9ab; line-height: 1.7; }
+  .full-kor::before { content: '해석'; display: inline-block; font-size: 0.65rem; font-weight: 700; color: var(--cyan); background: rgba(0,210,255,0.1); padding: 1px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+
+  .tree-v2 { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 15px; }
+  .tree-node { display: flex; align-items: stretch; gap: 10px; margin-bottom: 8px; }
+  .node-card { flex: 1; background: var(--bg-card2); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 10px 15px; display: flex; align-items: center; gap: 12px; }
+  .node-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; min-width: 45px; text-align: center; }
+  .node-tag.s { background: rgba(255,107,107,0.15); color: var(--coral); }
+  .node-tag.v { background: rgba(0,210,255,0.15); color: var(--cyan); }
+  .node-tag.o { background: rgba(255,212,59,0.15); color: var(--gold); }
+  .node-tag.c { background: rgba(81,207,102,0.15); color: var(--green); }
+  .node-tag.m { background: rgba(177,151,252,0.15); color: var(--purple); }
+  .node-text { font-size: 0.88rem; color: var(--text-bright); }
+  .indent-1 { margin-left: 30px; }
+
+  .footer { text-align: center; padding: 2rem 1rem; font-size: 0.65rem; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="tag">Sukmyung Women's Univ. Exam</div>
+  <h1>Business Meeting & Essential Idioms</h1>
+  <div class="sub">구문 분석 시리즈 | 민쌤영어</div>
+</div>
+
+<div class="container">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div> 주어 S</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div> 동사 V</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> 목적어 O</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> 보어 C</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div> 접속사/절</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> 수식어 M</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">①</div>
+  <div class="grammar-notes">
+    <span class="g-note red">rather than V-ing: ~하기보다 (대조).</span>
+    <span class="g-note purple">ignoring...: 주어 they를 보충 설명하는 분사구문 (부대상황).</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">take the bull by the horns / indulge in / split hair</span>
+    <p class="vocab-desc"><b>take the bull by the horns:</b> 문제를 정면으로 돌파하다. <b>indulge in:</b> ~에 빠지다, 탐닉하다. <b>split hair:</b> 사소한 것에 목숨 걸다, 가로등 밑에서 바늘 찾다.</p>
+  </div>
+  <div class="teacher-min-box">
+    <div class="teacher-min-title">[ 민쌤 원포인트 해설 ] take the bull by the horns 유래</div>
+    <div class="teacher-min-content">
+      애들아, 화난 황소랑 싸울 때 제일 위험한 게 뭐야? 바로 저 날카로운 뿔이지! <br>
+      도망가는 게 아니라 <b>황소의 뿔(horns)을 손으로(by) 꽉 붙잡고(take)</b> 정면으로 맞선다는 데서 유래했어. <br>
+      즉, <b>"어렵고 위험한 문제에 도망치지 않고 정면으로 맞서다"</b>라는 아주 멋진 뜻이야! 그래서 빈칸의 정답은 수단/방법의 전치사인 <b>④ by</b>가 되는 거지!
+    </div>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng adv">During the business meeting,</span><span class="kor"> 업무 회의 동안,</span></div>
+    <div class="unit"><span class="eng adv">rather than [ taking the bull <b>by</b> the horns ],</span><span class="kor"> [ 문제를 정면으로 돌파하기 ] 보다는,</span></div>
+    <div class="unit"><span class="eng subj">they</span><span class="kor">그들은</span></div>
+    <div class="unit"><span class="eng verb">indulged</span><span class="kor">빠져 있었다</span></div>
+    <div class="unit"><span class="eng prep">in splitting hairs,</span><span class="kor"> 사소한 논쟁에,</span></div>
+    <div class="unit"><span class="eng adv">ignoring the heart [ of the matter ] entirely.</span><span class="kor"> [ 문제의 ] 핵심을 완전히 무시한 채로.</span></div>
+  </div>
+  <div class="full-kor">업무 회의 중 그들은 문제를 정면으로 해결하기보다는, 문제의 본질을 완전히 무시한 채 사소한 규명을 따지는 데만 몰두했습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag m">M</span><span class="node-text">rather than taking... [부사구]</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">they</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">indulged in [동사구]</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">splitting hairs [동명사구]</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag m">M</span><span class="node-text">ignoring the heart... [분사구문]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">②</div>
+  <div class="grammar-notes">
+    <span class="g-note red">Frustrated by...: 주어 I의 감정 상태를 나타내는 분사구문.</span>
+    <span class="g-note pink">spoke up and said: 과거동사 병렬 구조.</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">cut to the chase / turn things around</span>
+    <p class="vocab-desc"><b>cut to the chase:</b> 본론으로 들어가다. <b>turn things around:</b> 상황을 호전시키다, 반전시키다.</p>
+  </div>
+  <div class="teacher-min-box">
+    <div class="teacher-min-title">[ 민샘 원포인트 해설 ] cut to the chase 유래</div>
+    <div class="teacher-min-content">
+      애들아, 옛날 무성영화 시대에 관객들은 지루한 대화 장면을 싫어했어. <br>
+      사람들이 제일 보고 싶어 하는 건 뭐다? 바로 주인공이 범인을 쫓는 <b>'추격(chase) 장면'</b>이지! <br>
+      그래서 감독이 <b>"지루한 부분은 다 잘라내고(cut) 바로 추격 장면으로 넘어가!"</b>라고 말한 데서 유래했어. <br>
+      즉, <b>"서론은 생략하고 핵심(본론)으로 바로 들어가자"</b>는 뜻! 정답은 당연히 <b>③ Let's focus on the main issue.</b>겠지?
+    </div>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng adv">Frustrated by the lack [ of progress ],</span><span class="kor"> [ 진척의 ] 부족함에 좌절하여,</span></div>
+    <div class="unit"><span class="eng subj">I</span><span class="kor">나는</span></div>
+    <div class="unit"><span class="eng adv">finally</span><span class="kor">마침내</span></div>
+    <div class="unit"><span class="eng verb">spoke up and said,</span><span class="kor"> 목소리를 높여 말했다,</span></div>
+    <div class="clause noun-cl">
+        <span class="clause-label">직접 인용 (O)</span>
+        <div class="unit"><span class="eng verb">"Let's cut to the chase</span><span class="kor">"본론으로 들어갑시다</span></div>
+        <div class="unit"><span class="eng conj">—</span><span class="kor">— (즉)</span></div>
+        <div class="unit"><span class="eng subj">our sales numbers</span><span class="kor">우리의 매출 수치가</span></div>
+        <div class="unit"><span class="eng verb">are</span><span class="kor">~이다</span></div>
+        <div class="unit"><span class="eng comp">down,</span><span class="kor">떨어진 상태,</span></div>
+        <div class="unit"><span class="eng conj">and</span><span class="kor">그리고</span></div>
+        <div class="unit"><span class="eng subj">we</span><span class="kor">우리는</span></div>
+        <div class="unit"><span class="eng verb">need</span><span class="kor">필요하다</span></div>
+        <div class="unit"><span class="eng obj">a new strategy [ to turn things around ]."</span><span class="kor"> [ 상황을 반전시킬 ] 새로운 전략이."</span></div>
+    </div>
+  </div>
+  <div class="full-kor">회의가 진전되지 않는 것에 답답함을 느낀 저는 마침내 목소리를 높여 말했습니다. "본론으로 들어갑시다. 매출 수치가 떨어지고 있고, 상황을 반전시키기 위해 새로운 전략이 필요합니다."</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag m">M</span><span class="node-text">Frustrated by... [분사구문]</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">I</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">spoke up <b>AND</b> said [병렬]</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">"Let's cut to the chase..." [인용문]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">③</div>
+  <div class="grammar-notes">
+    <span class="g-note pink">but (등위접속사): 두 개의 절을 연결.</span>
+    <span class="g-note red">focusing on...: 주어 we를 수식하는 분사구문.</span>
+    <span class="g-note purple">what really mattered: focusing on의 목적어 역할을 하는 명사절.</span>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">The room</span><span class="kor">그 방(안의 사람들)은</span></div>
+    <div class="unit"><span class="eng verb">went</span><span class="kor">되었다</span></div>
+    <div class="unit"><span class="eng comp">quiet</span><span class="kor">조용하게</span></div>
+    <div class="unit"><span class="eng adv">for a moment,</span><span class="kor">잠시 동안,</span></div>
+    <div class="unit"><span class="eng conj">but</span><span class="kor">하지만</span></div>
+    <div class="unit"><span class="eng adv">then</span><span class="kor">그러고 나서</span></div>
+    <div class="unit"><span class="eng subj">we</span><span class="kor">우리는</span></div>
+    <div class="unit"><span class="eng verb">got down to business,</span><span class="kor"> 본격적으로 업무에 착수했다,</span></div>
+    <div class="unit"><span class="eng adv">focusing on</span><span class="kor"> 집중하면서</span></div>
+    <div class="clause noun-cl">
+        <span class="clause-label">명사절 (O)</span>
+        <div class="unit"><span class="eng subj">what</span><span class="kor">진정으로</span></div>
+        <div class="unit"><span class="eng adv">really</span><span class="kor">중요한</span></div>
+        <div class="unit"><span class="eng verb">mattered.</span><span class="kor">것에.</span></div>
+    </div>
+  </div>
+  <div class="full-kor">장내가 잠시 고요해졌지만, 이내 우리는 정말로 중요한 것에 집중하며 본격적으로 회의에 임했습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S1</span><span class="node-text">The room</span><span class="node-tag v">V1</span><span class="node-text">went quiet</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag conj">BUT</span><span class="node-text">(중문 연결)</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S2</span><span class="node-text">we</span><span class="node-tag v">V2</span><span class="node-text">got down to business</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag m">M</span><span class="node-text">focusing on what... [분사구문]</span></div></div>
+  </div>
+</div>
+
+<div class="footer">© English Lab 민쌤영어 · Pop-Up 독해형 논리 시리즈</div>
+
+</div>
+</body>
+</html>

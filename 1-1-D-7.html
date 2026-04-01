@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pop-Up 독해형 논리 | Anthropogenic Impacts</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0f1019;
+    --bg-card: #161822;
+    --bg-card2: #1b1e2e;
+    --border: #252840;
+    --cyan: #00d2ff;
+    --gold: #ffd43b;
+    --coral: #ff6b6b;
+    --green: #51cf66;
+    --pink: #f783ac;
+    --purple: #b197fc;
+    --orange: #ffa94d;
+    --text: #ccc;
+    --text-dim: #555;
+    --text-bright: #eee;
+    --red-trans: #ff6b6b22;
+    --yellow-trans: #ffd43b18;
+    --green-trans: #51cf6618;
+    --pink-trans: #f783ac1a;
+    --purple-trans: #b197fc18;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; font-size: 15px;
+  }
+
+  .page-header { text-align: center; padding: 2.5rem 1.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .page-header .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--cyan); border: 1px solid rgba(0,210,255,0.3); padding: 4px 16px; border-radius: 99px;
+    margin-bottom: 10px; background: rgba(0,210,255,0.05);
+  }
+  .page-header h1 { font-size: 1.8rem; font-weight: 900; color: var(--text-bright); margin-bottom: 6px; }
+  .page-header .sub { 
+    font-size: 0.85rem; font-weight: 500; color: var(--purple); 
+    background: rgba(177, 151, 252, 0.1); display: inline-block; padding: 2px 10px; border-radius: 4px;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 18px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; font-size: 0.72rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; color: #999; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .sent-block {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 24px; margin-bottom: 16px; position: relative;
+  }
+  .sent-num {
+    position: absolute; top: -12px; left: 20px; width: 28px; height: 28px;
+    background: var(--cyan); color: var(--bg); font-weight: 900; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  }
+
+  .grammar-notes { margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .g-note {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem;
+    padding: 3px 10px; border-radius: 6px; font-weight: 500;
+  }
+  .g-note.red { background: var(--red-trans); color: var(--coral); }
+  .g-note.gold { background: var(--yellow-trans); color: var(--gold); }
+  .g-note.green { background: var(--green-trans); color: var(--green); }
+  .g-note.pink { background: var(--pink-trans); color: var(--pink); }
+  .g-note.purple { background: var(--purple-trans); color: var(--purple); }
+
+  .special-vocab {
+    margin: 10px 0 15px; padding: 12px; background: rgba(255, 212, 59, 0.05); border: 1px solid rgba(255, 212, 59, 0.2); border-radius: 8px;
+  }
+  .vocab-title { font-weight: 700; color: var(--gold); font-size: 0.82rem; margin-bottom: 4px; display: block; }
+  .vocab-desc { font-size: 0.78rem; color: #bbb; line-height: 1.5; }
+
+  .teacher-min-box {
+    background: linear-gradient(145deg, #1b1e2e, #161822);
+    border: 1px solid var(--cyan);
+    border-radius: 14px; padding: 24px 20px; margin-bottom: 24px; position: relative;
+  }
+  .teacher-min-title { font-size: 1.05rem; font-weight: 900; color: var(--cyan); margin-bottom: 12px; }
+  .teacher-min-content { font-size: 0.95rem; color: #ddd; line-height: 1.7; }
+  .teacher-min-content b { color: var(--gold); font-weight: 700; }
+
+  .slash-line { display: flex; flex-wrap: wrap; gap: 2px 0; margin-bottom: 4px; align-items: flex-end; }
+  .unit { display: inline-flex; flex-direction: column; align-items: center; margin-right: 4px; margin-bottom: 6px; }
+  .unit .eng { font-size: 1.02rem; color: var(--text-bright); line-height: 1.5; padding: 2px 4px; border-radius: 4px; white-space: nowrap; }
+  .unit .kor { font-size: 0.72rem; color: #888; line-height: 1.3; margin-top: 1px; white-space: nowrap; }
+
+  .eng.subj { color: var(--coral); border-bottom: 2px solid var(--coral); font-weight: 700; }
+  .eng.verb { color: var(--cyan); border-bottom: 2px solid var(--cyan); font-weight: 700; }
+  .eng.obj { color: var(--gold); border-bottom: 2px solid var(--gold); font-weight: 600; }
+  .eng.comp { color: var(--green); border-bottom: 2px solid var(--green); font-weight: 600; }
+  .eng.conj { background: rgba(247,131,172,0.15); color: var(--pink); font-weight: 600; border-radius: 4px; }
+  .eng.prep { color: #aaa; }
+  .eng.adv { color: var(--purple); }
+
+  .clause { display: inline-flex; flex-wrap: wrap; align-items: flex-end; position: relative; padding: 4px 6px 6px; margin: 4px 2px 6px; border-radius: 8px; gap: 2px 0; }
+  .clause-label { position: absolute; top: -10px; left: 8px; font-size: 0.6rem; font-weight: 700; padding: 0px 7px; border-radius: 4px; line-height: 1.5; z-index: 1; white-space: nowrap; }
+  .clause.noun-cl { background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.2); border-style: dashed; }
+  .clause.noun-cl > .clause-label { background: rgba(0, 210, 255, 0.15); color: var(--cyan); }
+  .clause.adj-cl { background: rgba(247, 131, 172, 0.06); border: 1px solid rgba(247, 131, 172, 0.2); border-style: dashed; }
+  .clause.adj-cl > .clause-label { background: rgba(247, 131, 172, 0.15); color: var(--pink); }
+
+  .parallel-inline { color: var(--green); font-weight: 800; font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; margin: 0 4px; }
+
+  .full-kor { margin-top: 10px; padding: 10px 14px; background: rgba(0,210,255,0.05); border-left: 3px solid var(--cyan); border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #9ab; line-height: 1.7; }
+  .full-kor::before { content: '해석'; display: inline-block; font-size: 0.65rem; font-weight: 700; color: var(--cyan); background: rgba(0,210,255,0.1); padding: 1px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+
+  .footer { text-align: center; padding: 2rem 1rem; font-size: 0.65rem; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="tag">Environment & Humanity</div>
+  <h1>Anthropogenic Global Impact</h1>
+  <div class="sub">구문 분석 시리즈 | 민쌤영어</div>
+</div>
+
+<div class="container">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div> 주어 S</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div> 동사 V</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> 목적어 O</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> 보어 C</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div> 접속사/절</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> 수식어 M</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">1</div>
+  <div class="grammar-notes">
+    <span class="g-note red">Global anthropogenic impacts: 핵심 주어.</span>
+    <span class="g-note gold">such as... : 예시를 나타내는 전치사구 (명사 수식).</span>
+    <span class="g-note pink">not just A but B : "단순히 A가 아니라 B이다" 상관접속사 병렬.</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">anthropogenic / disturbance</span>
+    <p class="vocab-desc"><b>anthropogenic:</b> 인위적인, 인간 활동에 의한. <b>disturbance:</b> 교란, 방해, 혼란.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">Global anthropogenic impacts,</span><span class="kor">세계적인 인위적 영향들은,</span></div>
+    <div class="unit"><span class="eng prep">such as</span><span class="kor">[ ~와 같은 ]</span></div>
+    <div class="parallel-inline">[ 전치사 such as 뒤 명사 병렬 시작 ]</div>
+    <div class="unit"><span class="eng obj">1. increases</span><span class="kor">1. 증가</span></div>
+    <div class="unit"><span class="eng prep">in carbon dioxide</span><span class="kor">[ 이산화탄소의 ]</span></div>
+    <div class="unit"><span class="eng prep">in the atmosphere</span><span class="kor">[ 대기 중의 ]</span></div>
+    <div class="unit"><span class="eng conj">and</span><span class="kor">그리고</span></div>
+    <div class="unit"><span class="eng obj">2. disturbance</span><span class="kor">2. 교란</span></div>
+    <div class="unit"><span class="eng prep">to the nitrogen cycle,</span><span class="kor">[ 질소 순환에 대한 ],</span></div>
+    <div class="parallel-inline">[ 병렬 종료 ]</div>
+    <div class="parallel-inline">[ Not A but B 병렬 시작 ]</div>
+    <div class="unit"><span class="eng verb">do not just happen</span><span class="kor">단순히 발생하는 것이 아니라</span></div>
+    <div class="unit"><span class="eng conj">but</span><span class="kor">오히려</span></div>
+    <div class="unit"><span class="eng verb">are</span><span class="kor">~이다</span></div>
+    <div class="parallel-inline">[ 병렬 종료 ]</div>
+    <div class="unit"><span class="eng comp">consequences,</span><span class="kor">결과들이다,</span></div>
+    <div class="clause adj-cl">
+        <span class="clause-label">형용사절 (which are 생략)</span>
+        <div class="unit"><span class="eng comp">intended or otherwise,</span><span class="kor">의도되었든 그렇지 않든 간에,</span></div>
+    </div>
+    <div class="unit"><span class="eng prep">of decisions</span><span class="kor">[ 결정들의 ]</span></div>
+    <div class="clause adj-cl">
+        <span class="clause-label">형용사절 (which are 생략)</span>
+        <div class="unit"><span class="eng verb">taken</span><span class="kor">내려진</span></div>
+        <div class="unit"><span class="eng prep">by human minds.</span><span class="kor">[ 인간의 마음에 의해 ].</span></div>
+    </div>
+  </div>
+  <div class="full-kor">대기 중 이산화탄소의 증가와 질소 순환의 교란과 같은 세계적인 인위적 영향들은 단순히 우연히 발생하는 것이 아니라, 의도되었든 그렇지 않든 인간의 마음에 의해 내려진 결정의 결과물들입니다.</div>
+</div>
+
+<div class="teacher-min-box">
+  <div class="teacher-min-title">[ 민샘 원포인트 해설 ] anthropogenic 어원과 인류학 관련 필수 단어</div>
+  <div class="teacher-min-content">
+    애들아, <b>anthropogenic</b>은 편입 독해에서 '환경 파괴' 지문이 나오면 무조건 튀어나오는 단어야! <br><br>
+    어원을 보면 <b>anthro(인간) + genic(발생시키다/기원하다)</b>이 합쳐진 거야. 즉, "인간에 의해 발생한"이라는 뜻이지. 자연적인(natural) 현상과 대조되는 개념으로 쓰이니까 뉘앙스를 꼭 기억해!<br><br>
+    <b>'anthro-'</b>가 들어간 편입 필수 단어 4개만 더 챙겨가자!<br>
+    1. <b>Anthropology:</b> 인류학 (인간을 연구하는 학문)<br>
+    2. <b>Philanthropist:</b> 박애주의자 (인간을 사랑해서 기부하는 사람)<br>
+    3. <b>Misanthrope:</b> 인간 혐오자 (사람을 싫어하는 사람)<br>
+    4. <b>Anthropocentrism:</b> 인간 중심주의 (인간이 세상의 중심이라는 생각)
+  </div>
+</div>
+
+<div class="footer">© English Lab 민쌤영어 · Pop-Up 독해형 논리 시리즈</div>
+
+</div>
+</body>
+</html>

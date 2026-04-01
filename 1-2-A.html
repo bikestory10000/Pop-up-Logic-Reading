@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pop-Up 독해형 논리 | The Renaissance State of Mind</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0f1019;
+    --bg-card: #161822;
+    --bg-card2: #1b1e2e;
+    --border: #252840;
+    --cyan: #00d2ff;
+    --gold: #ffd43b;
+    --coral: #ff6b6b;
+    --green: #51cf66;
+    --pink: #f783ac;
+    --purple: #b197fc;
+    --orange: #ffa94d;
+    --text: #ccc;
+    --text-dim: #555;
+    --text-bright: #eee;
+    --red-trans: #ff6b6b22;
+    --yellow-trans: #ffd43b18;
+    --green-trans: #51cf6618;
+    --pink-trans: #f783ac1a;
+    --purple-trans: #b197fc18;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; font-size: 15px;
+  }
+
+  .page-header { text-align: center; padding: 2.5rem 1.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .page-header .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--cyan); border: 1px solid rgba(0,210,255,0.3); padding: 4px 16px; border-radius: 99px;
+    margin-bottom: 10px; background: rgba(0,210,255,0.05);
+  }
+  .page-header h1 { font-size: 1.6rem; font-weight: 900; color: var(--text-bright); margin-bottom: 6px; }
+  .page-header .sub { 
+    font-size: 0.85rem; font-weight: 500; color: var(--purple); 
+    background: rgba(177, 151, 252, 0.1); display: inline-block; padding: 2px 10px; border-radius: 4px;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 18px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; font-size: 0.72rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; color: #999; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .sent-block {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 24px; margin-bottom: 24px; position: relative;
+  }
+  .sent-num {
+    position: absolute; top: -12px; left: 20px; width: 65px; height: 28px;
+    background: var(--cyan); color: var(--bg); font-weight: 900; font-size: 0.7rem;
+    display: flex; align-items: center; justify-content: center; border-radius: 4px;
+  }
+
+  .grammar-notes { margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .g-note {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem;
+    padding: 3px 10px; border-radius: 6px; font-weight: 500;
+  }
+  .g-note.red { background: var(--red-trans); color: var(--coral); }
+  .g-note.gold { background: var(--yellow-trans); color: var(--gold); }
+  .g-note.green { background: var(--green-trans); color: var(--green); }
+  .g-note.pink { background: var(--pink-trans); color: var(--pink); }
+
+  .special-vocab {
+    margin: 10px 0 15px; padding: 12px; background: rgba(255, 212, 59, 0.05); border: 1px solid rgba(255, 212, 59, 0.2); border-radius: 8px;
+  }
+  .vocab-title { font-weight: 700; color: var(--gold); font-size: 0.82rem; margin-bottom: 4px; display: block; }
+  .vocab-desc { font-size: 0.78rem; color: #bbb; line-height: 1.5; }
+
+  .teacher-min-box {
+    background: linear-gradient(145deg, #1b1e2e, #161822);
+    border: 1px solid var(--cyan);
+    border-radius: 14px; padding: 24px 20px; margin-bottom: 24px; position: relative;
+  }
+  .teacher-min-title { font-size: 1.05rem; font-weight: 900; color: var(--cyan); margin-bottom: 12px; }
+  .teacher-min-content { font-size: 0.95rem; color: #ddd; line-height: 1.7; }
+  .teacher-min-content b { color: var(--gold); font-weight: 700; }
+
+  .slash-line { display: flex; flex-wrap: wrap; gap: 2px 0; margin-bottom: 4px; align-items: flex-end; }
+  .unit { display: inline-flex; flex-direction: column; align-items: center; margin-right: 4px; margin-bottom: 6px; }
+  .unit .eng { font-size: 1.02rem; color: var(--text-bright); line-height: 1.5; padding: 2px 4px; border-radius: 4px; white-space: nowrap; }
+  .unit .kor { font-size: 0.72rem; color: #888; line-height: 1.3; margin-top: 1px; white-space: nowrap; }
+
+  .eng.subj { color: var(--coral); border-bottom: 2px solid var(--coral); font-weight: 700; }
+  .eng.verb { color: var(--cyan); border-bottom: 2px solid var(--cyan); font-weight: 700; }
+  .eng.obj { color: var(--gold); border-bottom: 2px solid var(--gold); font-weight: 600; }
+  .eng.comp { color: var(--green); border-bottom: 2px solid var(--green); font-weight: 600; }
+  .eng.conj { background: rgba(247,131,172,0.15); color: var(--pink); font-weight: 600; border-radius: 4px; }
+  .eng.prep { color: #aaa; }
+  .eng.adv { color: var(--purple); }
+
+  .clause { display: inline-flex; flex-wrap: wrap; align-items: flex-end; position: relative; padding: 4px 6px 6px; margin: 4px 2px 6px; border-radius: 8px; gap: 2px 0; }
+  .clause-label { position: absolute; top: -10px; left: 8px; font-size: 0.6rem; font-weight: 700; padding: 0px 7px; border-radius: 4px; line-height: 1.5; z-index: 1; white-space: nowrap; }
+  .clause.noun-cl { background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.2); border-style: dashed; }
+  .clause.noun-cl > .clause-label { background: rgba(0, 210, 255, 0.15); color: var(--cyan); }
+  .clause.adj-cl { background: rgba(247, 131, 172, 0.06); border: 1px solid rgba(247, 131, 172, 0.2); border-style: dashed; }
+  .clause.adj-cl > .clause-label { background: rgba(247, 131, 172, 0.15); color: var(--pink); }
+
+  .full-kor { margin-top: 10px; padding: 10px 14px; background: rgba(0,210,255,0.05); border-left: 3px solid var(--cyan); border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #9ab; line-height: 1.7; }
+  .full-kor::before { content: '해석'; display: inline-block; font-size: 0.65rem; font-weight: 700; color: var(--cyan); background: rgba(0,210,255,0.1); padding: 1px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+
+  .tree-v2 { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 15px; }
+  .tree-node { display: flex; align-items: stretch; gap: 10px; margin-bottom: 8px; }
+  .node-card { flex: 1; background: var(--bg-card2); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 10px 15px; display: flex; align-items: center; gap: 12px; }
+  .node-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; min-width: 45px; text-align: center; }
+  .node-tag.s { background: rgba(255,107,107,0.15); color: var(--coral); }
+  .node-tag.v { background: rgba(0,210,255,0.15); color: var(--cyan); }
+  .node-tag.o { background: rgba(255,212,59,0.15); color: var(--gold); }
+  .node-tag.c { background: rgba(81,207,102,0.15); color: var(--green); }
+  .node-tag.m { background: rgba(177,151,252,0.15); color: var(--purple); }
+  .node-text { font-size: 0.88rem; color: var(--text-bright); }
+  .indent-1 { margin-left: 30px; }
+
+  .footer { text-align: center; padding: 2rem 1rem; font-size: 0.65rem; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="tag">Renaissance Logic</div>
+  <h1>The Shift of the Renaissance</h1>
+  <div class="sub">구문 분석 완벽 시리즈 | 민쌤영어</div>
+</div>
+
+<div class="container">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div> 주어 S</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div> 동사 V</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> 목적어 O</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> 보어 C</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div> 접속사/절</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> 수식어 M</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">1-1-A ①</div>
+  <div class="grammar-notes">
+    <span class="g-note red">not A or B: A도 B도 아닌 (부정 병렬).</span>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">The Renaissance</span><span class="kor">르네상스는</span></div>
+    <div class="unit"><span class="eng verb">was not</span><span class="kor">~가 아니었다</span></div>
+    <div class="unit"><span class="eng comp">a political or religious movement.</span><span class="kor">정치적이거나 종교적인 운동이.</span></div>
+  </div>
+  <div class="full-kor">르네상스는 정치적이거나 종교적인 운동이 아니었습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">The Renaissance</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">was not [2형식]</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag c">C</span><span class="node-text">a [political or religious] movement [병렬]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">1-1-A ②</div>
+  <div class="grammar-notes">
+    <span class="g-note gold">빈칸 추론: 문맥상 이전 문장의 반대 혹은 본질을 설명.</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">regression / antiquity / nostalgia</span>
+    <p class="vocab-desc"><b>regression:</b> 퇴행. <b>antiquity:</b> 고대. <b>nostalgia:</b> 향수, 그리움.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">It</span><span class="kor">그것은</span></div>
+    <div class="unit"><span class="eng verb">was</span><span class="kor">~였다</span></div>
+    <div class="unit"><span class="eng comp">a(n) <b>④ change in state of mind</b>.</span><span class="kor"><b>④ 사고방식(마음가짐)에서의 변화.</b></span></div>
+  </div>
+  <div class="full-kor">그것은 사고방식의 변화였습니다.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">1-1-A ③</div>
+  <div class="grammar-notes">
+    <span class="g-note red">continued to be: 계속해서 ~이다.</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">obedient</span>
+    <p class="vocab-desc"><b>obedient:</b> 순종적인, 말을 잘 듣는.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">The men [ of the Renaissance ]</span><span class="kor">사람들은 [ 르네상스의 ]</span></div>
+    <div class="unit"><span class="eng verb">continued to be</span><span class="kor">계속해서 ~였다</span></div>
+    <div class="unit"><span class="eng comp">the <b>obedient</b> sons [ of the mother church ].</span><span class="kor"><b>순종적인</b> 자식들 [ 모교회(성모 교회)의 ].</span></div>
+  </div>
+  <div class="full-kor">르네상스인들은 계속해서 성모 교회의 순종적인 자녀로 남았습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">The men [of the Renaissance]</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">continued to be</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag c">C</span><span class="node-text">the obedient sons [of the church]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">1-1-A ④</div>
+  <div class="grammar-notes">
+    <span class="g-note pink">was altered: 수동태 (바뀌었다).</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">outlook</span>
+    <p class="vocab-desc"><b>outlook:</b> 관점, 세계관, 전망.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng conj">But</span><span class="kor">하지만</span></div>
+    <div class="unit"><span class="eng subj">their <b>outlook</b> [ upon life ]</span><span class="kor">그들의 <b>관점</b>은 [ 삶에 대한 ]</span></div>
+    <div class="unit"><span class="eng verb">was altered.</span><span class="kor">바뀌었습니다.</span></div>
+  </div>
+  <div class="full-kor">하지만 삶에 대한 그들의 관점은 바뀌었습니다.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">1-1-A ⑤</div>
+  <div class="grammar-notes">
+    <span class="g-note red">no longer: 더 이상 ~않다.</span>
+    <span class="g-note pink">that awaited them...: existence를 수식하는 관계대명사절.</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">blessed / await</span>
+    <p class="vocab-desc"><b>blessed:</b> 축복받은, 신성한. <b>await:</b> 기다리다 (타동사, await A = wait for A).</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">They</span><span class="kor">그들은</span></div>
+    <div class="unit"><span class="eng adv">no longer</span><span class="kor">더 이상 ~않았다</span></div>
+    <div class="unit"><span class="eng verb">concentrated</span><span class="kor">집중시키지 (않았다)</span></div>
+    <div class="unit"><span class="eng obj">all [ their thoughts and their efforts ]</span><span class="kor">모든 [ 그들의 생각과 노력 ]을</span></div>
+    <div class="unit"><span class="eng prep">upon [ the <b>blessed</b> existence ]</span><span class="kor">[ <b>축복받은</b> 존재(삶) ]에</span></div>
+    <div class="clause adj-cl">
+        <span class="clause-label">형용사절 ( existence 수식)</span>
+        <div class="unit"><span class="eng conj">that</span><span class="kor">그것은</span></div>
+        <div class="unit"><span class="eng verb"><b>awaited</b></span><span class="kor"><b>기다리고 있었다</b></span></div>
+        <div class="unit"><span class="eng obj">them</span><span class="kor">그들을</span></div>
+        <div class="unit"><span class="eng prep">in Heaven.</span><span class="kor">천국에서.</span></div>
+    </div>
+  </div>
+  <div class="full-kor">그들은 더 이상 천국에서 그들을 기다리고 있는 축복받은 삶에 자신들의 모든 생각과 노력을 집중하지 않았습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">They</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">no longer concentrated</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">all [thoughts AND efforts] [병렬]</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag m">M</span><span class="node-text">upon the existence <b>THAT awaited...</b> [수식]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">1-1-A ⑥</div>
+  <div class="grammar-notes">
+    <span class="g-note pink">tried to establish ... and ... succeeded: 과거동사 병렬.</span>
+    <span class="g-note gold">truth to tell: 삽입구 (사실대로 말하면).</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">truth to tell</span>
+    <p class="vocab-desc"><b>truth to tell:</b> 사실대로 말하자면, 솔직히 말해서 (=to tell the truth).</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">They</span><span class="kor">그들은</span></div>
+    <div class="unit"><span class="eng verb">tried to establish</span><span class="kor">건설하려 노력했다</span></div>
+    <div class="unit"><span class="eng obj">their Paradise</span><span class="kor">그들의 낙원을</span></div>
+    <div class="unit"><span class="eng prep">upon this planet,</span><span class="kor">이 행성(지구) 위에,</span></div>
+    <div class="unit"><span class="eng conj">and,</span><span class="kor">그리고,</span></div>
+    <div class="unit"><span class="eng adv"><b>truth to tell</b>,</span><span class="kor"><b>사실대로 말하자면</b>,</span></div>
+    <div class="unit"><span class="eng subj">they</span><span class="kor">그들은</span></div>
+    <div class="unit"><span class="eng verb">succeeded</span><span class="kor">성공했다</span></div>
+    <div class="unit"><span class="eng adv"><b>to a remarkable degree</b>.</span><span class="kor"><b>놀라울 정도로</b>.</span></div>
+  </div>
+  <div class="full-kor">그들은 이 행성(지구) 위에 자신들의 낙원을 세우려 노력했고, 사실대로 말하자면, 놀라울 정도로 성공했습니다.</div>
+</div>
+
+<div class="teacher-min-box">
+  <div class="teacher-min-title">[ 민샘 원포인트 해설 ] to ~ degree 구문 마스터하기</div>
+  <div class="teacher-min-content">
+    애들아, <b>"to a ~ degree"</b>는 편입 독해에서 '정도'를 나타낼 때 정말 자주 쓰이는 표현이야. 형용사가 중간에 껴서 그 정도를 묘사하지. <br><br>
+    - <b>To a degree:</b> 어느 정도까지는 (일부 긍정)<br>
+    - <b>To a large degree:</b> 상당히 많이, 크게<br>
+    - <b>To a remarkable degree:</b> 놀라울 정도로 (본문)<br>
+    - <b>To the degree that S+V:</b> ~하는 정도까지 (결과/범위)<br><br>
+    유사 표현으로 <b>"to a ~ extent"</b>도 똑같이 쓰이니까 같이 묶어서 외워둬! <b>To a certain extent</b>처럼 말이야.
+  </div>
+</div>
+
+<div class="footer">© English Lab 민쌤영어 · Pop-Up 독해형 논리 시리즈</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pop-Up 독해형 논리 | Animal Instincts & Earthquakes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0f1019;
+    --bg-card: #161822;
+    --bg-card2: #1b1e2e;
+    --border: #252840;
+    --cyan: #00d2ff;
+    --gold: #ffd43b;
+    --coral: #ff6b6b;
+    --green: #51cf66;
+    --pink: #f783ac;
+    --purple: #b197fc;
+    --orange: #ffa94d;
+    --text: #ccc;
+    --text-dim: #555;
+    --text-bright: #eee;
+    --red-trans: #ff6b6b22;
+    --yellow-trans: #ffd43b18;
+    --green-trans: #51cf6618;
+    --pink-trans: #f783ac1a;
+    --purple-trans: #b197fc18;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; font-size: 15px;
+  }
+
+  .page-header { text-align: center; padding: 2.5rem 1.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .page-header .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--cyan); border: 1px solid rgba(0,210,255,0.3); padding: 4px 16px; border-radius: 99px;
+    margin-bottom: 10px; background: rgba(0,210,255,0.05);
+  }
+  .page-header h1 { font-size: 1.6rem; font-weight: 900; color: var(--text-bright); margin-bottom: 6px; }
+  .page-header .sub { 
+    font-size: 0.85rem; font-weight: 500; color: var(--purple); 
+    background: rgba(177, 151, 252, 0.1); display: inline-block; padding: 2px 10px; border-radius: 4px;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 18px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; font-size: 0.72rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; color: #999; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .sent-block {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 24px; margin-bottom: 16px; position: relative;
+  }
+  .sent-num {
+    position: absolute; top: -12px; left: 20px; width: 28px; height: 28px;
+    background: var(--cyan); color: var(--bg); font-weight: 900; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  }
+
+  .grammar-notes { margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .g-note {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem;
+    padding: 3px 10px; border-radius: 6px; font-weight: 500;
+  }
+  .g-note.red { background: var(--red-trans); color: var(--coral); }
+  .g-note.gold { background: var(--yellow-trans); color: var(--gold); }
+  .g-note.green { background: var(--green-trans); color: var(--green); }
+  .g-note.pink { background: var(--pink-trans); color: var(--pink); }
+  .g-note.purple { background: var(--purple-trans); color: var(--purple); }
+
+  .special-vocab {
+    margin: 10px 0 15px; padding: 12px; background: rgba(255, 212, 59, 0.05); border: 1px solid rgba(255, 212, 59, 0.2); border-radius: 8px;
+  }
+  .vocab-title { font-weight: 700; color: var(--gold); font-size: 0.82rem; margin-bottom: 4px; display: block; }
+  .vocab-desc { font-size: 0.78rem; color: #bbb; line-height: 1.5; }
+
+  .teacher-min-box {
+    background: linear-gradient(145deg, #1b1e2e, #161822);
+    border: 1px solid var(--cyan);
+    border-radius: 14px; padding: 24px 20px; margin-bottom: 24px; position: relative;
+  }
+  .teacher-min-title { font-size: 1.05rem; font-weight: 900; color: var(--cyan); margin-bottom: 12px; }
+  .teacher-min-content { font-size: 0.95rem; color: #ddd; line-height: 1.7; }
+  .teacher-min-content b { color: var(--gold); font-weight: 700; }
+
+  .slash-line { display: flex; flex-wrap: wrap; gap: 2px 0; margin-bottom: 4px; align-items: flex-end; }
+  .unit { display: inline-flex; flex-direction: column; align-items: center; margin-right: 4px; margin-bottom: 6px; }
+  .unit .eng { font-size: 1.02rem; color: var(--text-bright); line-height: 1.5; padding: 2px 4px; border-radius: 4px; white-space: nowrap; }
+  .unit .kor { font-size: 0.72rem; color: #888; line-height: 1.3; margin-top: 1px; white-space: nowrap; }
+
+  .eng.subj { color: var(--coral); border-bottom: 2px solid var(--coral); font-weight: 700; }
+  .eng.verb { color: var(--cyan); border-bottom: 2px solid var(--cyan); font-weight: 700; }
+  .eng.obj { color: var(--gold); border-bottom: 2px solid var(--gold); font-weight: 600; }
+  .eng.comp { color: var(--green); border-bottom: 2px solid var(--green); font-weight: 600; }
+  .eng.conj { background: rgba(247,131,172,0.15); color: var(--pink); font-weight: 600; border-radius: 4px; }
+  .eng.prep { color: #aaa; }
+  .eng.adv { color: var(--purple); }
+
+  .clause { display: inline-flex; flex-wrap: wrap; align-items: flex-end; position: relative; padding: 4px 6px 6px; margin: 4px 2px 6px; border-radius: 8px; gap: 2px 0; }
+  .clause-label { position: absolute; top: -10px; left: 8px; font-size: 0.6rem; font-weight: 700; padding: 0px 7px; border-radius: 4px; line-height: 1.5; z-index: 1; white-space: nowrap; }
+  .clause.noun-cl { background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.2); border-style: dashed; }
+  .clause.noun-cl > .clause-label { background: rgba(0, 210, 255, 0.15); color: var(--cyan); }
+  .clause.adj-cl { background: rgba(247, 131, 172, 0.06); border: 1px solid rgba(247, 131, 172, 0.2); border-style: dashed; }
+  .clause.adj-cl > .clause-label { background: rgba(247, 131, 172, 0.15); color: var(--pink); }
+
+  .full-kor { margin-top: 10px; padding: 10px 14px; background: rgba(0,210,255,0.05); border-left: 3px solid var(--cyan); border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #9ab; line-height: 1.7; }
+  .full-kor::before { content: '해석'; display: inline-block; font-size: 0.65rem; font-weight: 700; color: var(--cyan); background: rgba(0,210,255,0.1); padding: 1px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+
+  .tree-v2 { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 15px; }
+  .tree-node { display: flex; align-items: stretch; gap: 10px; margin-bottom: 8px; }
+  .node-card { flex: 1; background: var(--bg-card2); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 10px 15px; display: flex; align-items: center; gap: 12px; }
+  .node-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; min-width: 45px; text-align: center; }
+  .node-tag.s { background: rgba(255,107,107,0.15); color: var(--coral); }
+  .node-tag.v { background: rgba(0,210,255,0.15); color: var(--cyan); }
+  .node-tag.o { background: rgba(255,212,59,0.15); color: var(--gold); }
+  .node-tag.c { background: rgba(81,207,102,0.15); color: var(--green); }
+  .node-tag.m { background: rgba(177,151,252,0.15); color: var(--purple); }
+  .node-text { font-size: 0.88rem; color: var(--text-bright); }
+  .indent-1 { margin-left: 30px; }
+  .indent-2 { margin-left: 60px; }
+
+  .footer { text-align: center; padding: 2rem 1rem; font-size: 0.65rem; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="tag">Nature & Science</div>
+  <h1>Can Animals Predict Earthquakes?</h1>
+  <div class="sub">구문 분석 시리즈 | 민쌤영어</div>
+</div>
+
+<div class="container">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div> 주어 S</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div> 동사 V</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> 목적어 O</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> 보어 C</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div> 접속사/절</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> 수식어 M</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">①</div>
+  <div class="grammar-notes">
+    <span class="g-note red">Rather than V-ing: ~하기보다는 (전치사적 구문).</span>
+    <span class="g-note gold">spend more time watching: spend A (in) V-ing 구문.</span>
+  </div>
+  <div class="teacher-min-box">
+    <div class="teacher-min-title">[ 민쌤 원포인트 해설 ] spend [시간, 돈] + (in) -ing / on 명사</div>
+    <div class="teacher-min-content">
+      애들아, 이거 편입 영문법 시험에 밥 먹듯이 나오는 구문이야! <br>
+      1. 뒤에 <b>동작</b>이 오면: <b>spend + A + (in) V-ing</b> (in은 보통 생략돼!) <br>
+      2. 뒤에 <b>명사</b>가 오면: <b>spend + A + on 명사</b> <br>
+      시험장에서는 V-ing 자리에 to부정사 써놓고 낚시하니까 절대 속지 마!
+    </div>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng prep">Rather than [ investing in expensive scientific equipment ]</span><span class="kor"> 비싼 과학 장비에 투자하기보다는</span></div>
+    <div class="unit"><span class="eng prep">to predict earthquakes,</span><span class="kor">지진을 예측하기 위해,</span></div>
+    <div class="unit"><span class="eng adv">perhaps</span><span class="kor">어쩌면</span></div>
+    <div class="unit"><span class="eng subj">scientists</span><span class="kor">과학자들은</span></div>
+    <div class="unit"><span class="eng verb">should spend</span><span class="kor">보내야 한다</span></div>
+    <div class="unit"><span class="eng obj">more time</span><span class="kor">더 많은 시간을</span></div>
+    <div class="unit"><span class="eng adv">watching their pets.</span><span class="kor"> 그들의 반려동물을 지켜보는 데.</span></div>
+  </div>
+  <div class="full-kor">지진을 예측하기 위해 값비싼 과학 장비에 투자하기보다는, 어쩌면 과학자들은 그들의 반려동물을 관찰하는 데 더 많은 시간을 할애해야 할지도 모릅니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag m">M</span><span class="node-text">Rather than investing in... [부사구]</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">scientists</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">should spend</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">more time</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag m">M</span><span class="node-text">watching their pets [동명사구 - 목적 보조]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">②</div>
+  <div class="grammar-notes">
+    <span class="g-note pink">believe (that): believe의 목적어인 명사절 (that 생략 가능).</span>
+    <span class="g-note gold">help them predict: help + O + 원형부정사(OC) 5형식 구조.</span>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">Many researchers</span><span class="kor">많은 연구자들은</span></div>
+    <div class="unit"><span class="eng adv">now</span><span class="kor">이제</span></div>
+    <div class="unit"><span class="eng verb">believe</span><span class="kor">믿는다</span></div>
+    <div class="clause noun-cl">
+        <span class="clause-label">명사절 (O)</span>
+        <div class="unit"><span class="eng conj">that</span><span class="kor">~라는 것을</span></div>
+        <div class="unit"><span class="eng subj">the behavior [ of certain animals ]</span><span class="kor"> [ 특정 동물의 ] 행동이</span></div>
+        <div class="unit"><span class="eng verb">might help</span><span class="kor">도움을 줄 수도 있다고</span></div>
+        <div class="unit"><span class="eng obj">them</span><span class="kor">그들이</span></div>
+        <div class="unit"><span class="eng green">predict natural disasters.</span><span class="kor">자연재해를 예측하는 데.</span></div>
+    </div>
+  </div>
+  <div class="full-kor">많은 연구자들은 이제 특정 동물들의 행동이 자연재해를 예측하는 데 도움이 될 수 있다고 믿습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">Many researchers</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">believe</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">[that] the behavior... might help them predict... [명사절]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">③</div>
+  <div class="grammar-notes">
+    <span class="g-note pink">reports of A..., and of B...: of 전치사구의 병렬 구조.</span>
+    <span class="g-note purple">running around: farm animals를 수식하는 현재분사.</span>
+    <span class="g-note purple">barking: dogs를 수식하는 현재분사.</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">bark / impending</span>
+    <p class="vocab-desc"><b>bark:</b> (개가) 짖다. <b>impending:</b> 임박한, 곧 일어날 듯한.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng adv">For instance,</span><span class="kor">예를 들어,</span></div>
+    <div class="unit"><span class="eng subj">Chinese scientists [ in the 1970s ]</span><span class="kor"> [ 1970년대의 ] 중국 과학자들은</span></div>
+    <div class="unit"><span class="eng verb">thought</span><span class="kor">생각했다</span></div>
+    <div class="clause noun-cl">
+        <span class="clause-label">명사절 (O)</span>
+        <div class="unit"><span class="eng conj">that</span><span class="kor">~라고</span></div>
+        <div class="unit"><span class="eng subj">reports</span><span class="kor">보고들이</span></div>
+        <div class="unit"><span class="eng prep">[ of [ farm animals running around in circles ], and of [ dogs barking all night ] ]</span><span class="kor">[ [ 원을 그리며 뛰노는 가축들 ]과, [ 밤새 짖는 개들 ]에 대한 ]</span></div>
+        <div class="unit"><span class="eng verb">may indicate</span><span class="kor">나타낼 수도 있다고</span></div>
+        <div class="unit"><span class="eng obj">an impending natural disaster.</span><span class="kor">임박한 자연재해를.</span></div>
+    </div>
+  </div>
+  <div class="full-kor">예를 들어, 1970년대 중국 과학자들은 가축들이 원을 그리며 뛰어다니고 개들이 밤새도록 짖는다는 보고가 임박한 자연재해를 나타내는 것일 수 있다고 생각했습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">Chinese scientists</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">thought</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">[that] reports [of A and of B] may indicate... [명사절]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">④</div>
+  <div class="grammar-notes">
+    <span class="g-note red">decided to evacuate: decide의 목적어로 쓰인 to부정사구.</span>
+    <span class="g-note pink">which shortly afterwards...: the city of Haichin을 수식하는 계속적 용법의 관계사절.</span>
+  </div>
+  <div class="teacher-min-box">
+    <div class="teacher-min-title">[ 민쌤 원포인트 해설 ] evacuate 어원 뽀개기</div>
+    <div class="teacher-min-content">
+      <b>evacuate</b>는 <b>e(밖으로) + vacu(비우다) + ate(만들다)</b>가 합쳐진 거야! <br>
+      즉, 어떤 장소를 <b>비우고 밖으로 나가게 만드는 거</b>니까 <b>'대피시키다, 비우다'</b>라는 뜻이 되지. <br>
+      <b>[ vacu(empty) 어원 패밀리 ]</b> <br>
+      - <b>vacant:</b> 비어 있는 <br>
+      - <b>vacuum:</b> 진공 (비어 있는 상태) <br>
+      - <b>vanity:</b> 허영심 (속이 텅 빈 마음)
+    </div>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">They</span><span class="kor">그들은</span></div>
+    <div class="unit"><span class="eng verb">decided</span><span class="kor">결정했다</span></div>
+    <div class="unit"><span class="eng obj">to evacuate the city [ of Haichin ],</span><span class="kor"> [ 하이청 ] 시를 대피시키기로,</span></div>
+    <div class="clause adj-cl">
+        <span class="clause-label">형용사절</span>
+        <div class="unit"><span class="eng conj">which</span><span class="kor">그런데 그곳은</span></div>
+        <div class="unit"><span class="eng adv">shortly afterwards</span><span class="kor">얼마 지나지 않아</span></div>
+        <div class="unit"><span class="eng verb">was hit</span><span class="kor">강타당했다</span></div>
+        <div class="unit"><span class="eng prep">by a huge earthquake.</span><span class="kor">거대한 지진에 의해.</span></div>
+    </div>
+  </div>
+  <div class="full-kor">그들은 하이청 시를 대피시키기로 결정했는데, 그곳은 얼마 지나지 않아 거대한 지진의 습격을 받았습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">They</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">decided</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">to evacuate the city [of Haichin]</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag m">M</span><span class="node-text"><b>WHICH</b> ... was hit by a huge earthquake [수식]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">⑤</div>
+  <div class="grammar-notes">
+    <span class="g-note red">have also discovered (that): 현재완료 (결과/완료).</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">moderately</span>
+    <p class="vocab-desc"><b>moderately:</b> 적당히, 어느 정도로.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">Japanese scientists</span><span class="kor">일본 과학자들은</span></div>
+    <div class="unit"><span class="eng verb">have also discovered</span><span class="kor">또한 발견했다</span></div>
+    <div class="clause noun-cl">
+        <span class="clause-label">명사절 (O)</span>
+        <div class="unit"><span class="eng conj">that</span><span class="kor">~라는 것을</span></div>
+        <div class="unit"><span class="eng subj">catfish</span><span class="kor">메기가</span></div>
+        <div class="unit"><span class="eng verb">become</span><span class="kor">~하게 된다는 (것을)</span></div>
+        <div class="unit"><span class="eng green">livelier</span><span class="kor">더 활발하게</span></div>
+        <div class="unit"><span class="eng adv">several days before [ moderately strong earthquakes ].</span><span class="kor"> [ 중간 강도의 지진이 ] 일어나기 며칠 전에.</span></div>
+    </div>
+  </div>
+  <div class="full-kor">일본 과학자들 또한 중간 강도의 지진이 발생하기 며칠 전에 메기가 평소보다 더 활발해진다는 사실을 발견했습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">Japanese scientists</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">have discovered</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">[that] catfish become livelier... [명사절]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">⑥</div>
+  <div class="grammar-notes">
+    <span class="g-note red">this (주어): 앞 문장의 메리 행동과 지진의 상관관계.</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">coincidence</span>
+    <p class="vocab-desc"><b>coincidence:</b> 우연의 일치.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">Many scientists</span><span class="kor">많은 과학자들은</span></div>
+    <div class="unit"><span class="eng adv">now</span><span class="kor">이제</span></div>
+    <div class="unit"><span class="eng verb">accept</span><span class="kor">받아들인다</span></div>
+    <div class="clause noun-cl">
+        <span class="clause-label">명사절 (O)</span>
+        <div class="unit"><span class="eng conj">that</span><span class="kor">~라는 것을</span></div>
+        <div class="unit"><span class="eng subj">this</span><span class="kor">이것이(이런 현상이)</span></div>
+        <div class="unit"><span class="eng verb">cannot be</span><span class="kor">~일 리 없다는 (것을)</span></div>
+        <div class="unit"><span class="eng green"><b>a pure coincidence</b>.</span><span class="kor"><b>순전한 우연의 일치.</b></span></div>
+    </div>
+  </div>
+  <div class="full-kor">많은 과학자는 이제 이러한 현상이 결코 단순한 우연의 일치일 수 없다는 점을 인정합니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">Many scientists</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">accept</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">[that] this cannot be <b>a pure coincidence</b> [명사절]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">⑦</div>
+  <div class="grammar-notes">
+    <span class="g-note gold">be linked to: ~와 연결되다(관련되다).</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">detrimental</span>
+    <p class="vocab-desc"><b>detrimental:</b> 해로운, 불리한.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">They</span><span class="kor">그들은</span></div>
+    <div class="unit"><span class="eng verb">believe</span><span class="kor">믿는다</span></div>
+    <div class="clause noun-cl">
+        <span class="clause-label">명사절 (O)</span>
+        <div class="unit"><span class="eng subj">the explanation</span><span class="kor">그 설명(이유)이</span></div>
+        <div class="unit"><span class="eng verb">may be linked</span><span class="kor">연관되어 있을 수도 있다고</span></div>
+        <div class="unit"><span class="eng prep">to slight changes [ in the Earth’s magnetic field ].</span><span class="kor"> 미세한 변화들에 [ 지구 자기장의 ].</span></div>
+    </div>
+  </div>
+  <div class="full-kor">그들은 그 이유가 지구 자기장의 미세한 변화와 관련이 있을 수 있다고 믿습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">They</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">believe</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag o">O</span><span class="node-text">[that] the explanation may be linked to... [명사절]</span></div></div>
+  </div>
+</div>
+
+<div class="footer">© English Lab 민쌤영어 · Pop-Up 독해형 논리 시리즈</div>
+
+</div>
+</body>
+</html>

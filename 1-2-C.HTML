@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pop-Up 독해형 논리 | Biology & Circumstances</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0f1019;
+    --bg-card: #161822;
+    --bg-card2: #1b1e2e;
+    --border: #252840;
+    --cyan: #00d2ff;
+    --gold: #ffd43b;
+    --coral: #ff6b6b;
+    --green: #51cf66;
+    --pink: #f783ac;
+    --purple: #b197fc;
+    --orange: #ffa94d;
+    --text: #ccc;
+    --text-dim: #555;
+    --text-bright: #eee;
+    --red-trans: #ff6b6b22;
+    --yellow-trans: #ffd43b18;
+    --green-trans: #51cf6618;
+    --pink-trans: #f783ac1a;
+    --purple-trans: #b197fc18;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; font-size: 15px;
+  }
+
+  .page-header { text-align: center; padding: 2.5rem 1.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .page-header .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--cyan); border: 1px solid rgba(0,210,255,0.3); padding: 4px 16px; border-radius: 99px;
+    margin-bottom: 10px; background: rgba(0,210,255,0.05);
+  }
+  .page-header h1 { font-size: 2.2rem; font-weight: 900; color: var(--text-bright); margin-bottom: 6px; }
+  .page-header .sub { 
+    font-size: 0.85rem; font-weight: 500; color: var(--purple); 
+    background: rgba(177, 151, 252, 0.1); display: inline-block; padding: 5px 15px; border-radius: 4px;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 18px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; font-size: 0.72rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; color: #999; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .sent-block {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 24px; margin-bottom: 16px; position: relative;
+  }
+  .sent-num {
+    position: absolute; top: -12px; left: 20px; width: 28px; height: 28px;
+    background: var(--cyan); color: var(--bg); font-weight: 900; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  }
+
+  .special-vocab {
+    margin: 10px 0 15px; padding: 12px; background: rgba(255, 212, 59, 0.05); border: 1px solid rgba(255, 212, 59, 0.2); border-radius: 8px;
+  }
+  .vocab-title { font-weight: 700; color: var(--gold); font-size: 0.9rem; margin-bottom: 4px; display: block; }
+  .vocab-desc { font-size: 0.82rem; color: #bbb; line-height: 1.5; }
+
+  .slash-line { display: flex; flex-wrap: wrap; gap: 2px 0; margin-bottom: 4px; align-items: flex-end; }
+  .unit { display: inline-flex; flex-direction: column; align-items: center; margin-right: 6px; margin-bottom: 10px; }
+  .unit .eng { font-size: 1.15rem; color: var(--text-bright); line-height: 1.2; padding-bottom: 2px; white-space: nowrap; font-weight: 500; }
+  .unit .kor { font-size: 0.75rem; color: #888; line-height: 1.3; margin-top: 4px; white-space: nowrap; }
+
+  .eng.subj { color: var(--coral); border-bottom: 2px solid var(--coral); font-weight: 700; }
+  .eng.verb { color: var(--cyan); border-bottom: 2px solid var(--cyan); font-weight: 700; }
+  .eng.obj { color: var(--gold); border-bottom: 2px solid var(--gold); font-weight: 600; }
+  .eng.comp { color: var(--green); border-bottom: 2px solid var(--green); font-weight: 600; }
+  .eng.conj { background: rgba(247,131,172,0.15); color: var(--pink); font-weight: 600; border-radius: 4px; }
+  .eng.prep { color: #aaa; }
+  .eng.adv { color: var(--purple); }
+
+  .clause { display: inline-flex; flex-wrap: wrap; align-items: flex-end; position: relative; padding: 12px 6px 6px; margin: 4px 2px 6px; border-radius: 8px; gap: 2px 0; }
+  .clause-label { position: absolute; top: -10px; left: 8px; font-size: 0.6rem; font-weight: 700; padding: 0px 7px; border-radius: 4px; line-height: 1.5; z-index: 1; white-space: nowrap; }
+  .clause.noun-cl { background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.2); border-style: dashed; }
+  .clause.noun-cl > .clause-label { background: rgba(0, 210, 255, 0.15); color: var(--cyan); }
+  .clause.adj-cl { background: rgba(247, 131, 172, 0.06); border: 1px solid rgba(247, 131, 172, 0.2); border-style: dashed; }
+  .clause.adj-cl > .clause-label { background: rgba(247, 131, 172, 0.15); color: var(--pink); }
+  .clause.adv-cl { background: rgba(177, 151, 252, 0.06); border: 1px solid rgba(177, 151, 252, 0.2); border-style: dashed; }
+  .clause.adv-cl > .clause-label { background: rgba(177, 151, 252, 0.15); color: var(--purple); }
+
+  .parallel-inline { color: var(--green); font-weight: 800; font-family: 'IBM Plex Mono', monospace; font-size: 0.9rem; margin: 0 4px; }
+  .compare-inline { color: var(--orange); font-weight: 800; font-family: 'IBM Plex Mono', monospace; font-size: 0.9rem; margin: 0 4px; }
+
+  .full-kor { margin-top: 15px; padding: 12px 16px; background: rgba(0,210,255,0.05); border-left: 4px solid var(--cyan); border-radius: 0 8px 8px 0; font-size: 0.95rem; color: #9ab; line-height: 1.7; }
+  .full-kor::before { content: '해석'; display: inline-block; font-size: 0.7rem; font-weight: 800; color: var(--bg); background: var(--cyan); padding: 1px 8px; border-radius: 4px; margin-right: 10px; vertical-align: middle; }
+
+  .tree-v2 { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 15px; }
+  .tree-node { display: flex; align-items: stretch; gap: 10px; margin-bottom: 8px; }
+  .node-card { flex: 1; background: var(--bg-card2); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 10px 15px; display: flex; align-items: center; gap: 12px; }
+  .node-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; min-width: 45px; text-align: center; }
+  .node-tag.s { background: rgba(255,107,107,0.15); color: var(--coral); }
+  .node-tag.v { background: rgba(0,210,255,0.15); color: var(--cyan); }
+  .node-tag.o { background: rgba(255,212,59,0.15); color: var(--gold); }
+  .node-tag.c { background: rgba(81,207,102,0.15); color: var(--green); }
+  .node-tag.m { background: rgba(177,151,252,0.15); color: var(--purple); }
+  .node-text { font-size: 0.88rem; color: var(--text-bright); }
+  .indent-1 { margin-left: 30px; }
+  .indent-2 { margin-left: 60px; }
+
+  .teacher-min-box {
+    background: linear-gradient(145deg, #1b1e2e, #161822);
+    border: 1px solid var(--cyan);
+    border-radius: 14px; padding: 24px 20px; margin: 25px 0; position: relative;
+  }
+  .teacher-min-title { font-size: 1.05rem; font-weight: 900; color: var(--cyan); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;}
+  .teacher-min-title::before { content: '민쌤의 원포인트'; }
+  .teacher-min-content { font-size: 0.95rem; color: #ddd; line-height: 1.7; }
+  .teacher-min-content b { color: var(--gold); font-weight: 700; }
+  .teacher-min-content img { display: block; margin: 15px auto; border-radius: 8px; max-width: 95%; height: auto; border: 1px solid var(--border); }
+
+  .footer { text-align: center; padding: 3rem 1rem; font-size: 0.75rem; color: var(--text-dim); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="tag">Psychology & Biology</div>
+  <h1>Evolutionary Markers of Pleasure</h1>
+  <div class="sub">구문 분석 시리즈 | 민쌤영어</div>
+</div>
+
+<div class="container">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div> 주어 S</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div> 동사 V</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> 목적어 O</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> 보어 C</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div> 접속사/절</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> 수식어 M</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">①</div>
+  <div class="special-vocab">
+    <span class="vocab-title">hardwired</span>
+    <p class="vocab-desc"><b>hardwired:</b> 내장된, 타고난.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">Some distinctions</span><span class="kor">어떤 구분들은</span></div>
+    <div class="unit"><span class="eng prep">between good and bad</span><span class="kor">좋음과 나쁨 사이의</span></div>
+    <div class="unit"><span class="eng verb">are hardwired</span><span class="kor">내장되어(각인되어) 있다</span></div>
+    <div class="unit"><span class="eng prep">into our biology.</span><span class="kor">우리의 생물학적 구조 속에.</span></div>
+  </div>
+  <div class="full-kor">좋음과 나쁨 사이의 몇 가지 구분은 우리의 생물학적 구조 속에 내장되어 있습니다.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">②</div>
+  <div class="special-vocab">
+    <span class="vocab-title">infant</span>
+    <p class="vocab-desc"><b>infant:</b> 유아, 아기.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">Infants</span><span class="kor">유아들은</span></div>
+    <div class="unit"><span class="eng verb">enter</span><span class="kor">들어온다(태어난다)</span></div>
+    <div class="unit"><span class="eng obj">the world</span><span class="kor">세상에</span></div>
+    <div class="unit"><span class="eng comp">ready [to respond]</span><span class="kor">반응할 준비가 된 상태로</span></div>
+    <div class="parallel-inline">[반응 대상 병렬 시작]</div>
+    <div class="unit"><span class="eng prep">1. to pain as bad</span><span class="kor">1. 고통을 나쁜 것으로</span></div>
+    <div class="unit"><span class="eng conj">and</span><span class="kor">그리고</span></div>
+    <div class="unit"><span class="eng prep">2. to sweet (up to a point) as good.</span><span class="kor">2. 단맛을 (어느 정도까지는) 좋은 것으로.</span></div>
+    <div class="parallel-inline">[병렬 종료]</div>
+  </div>
+  <div class="full-kor">유아들은 고통에 대해서는 나쁜 것으로, (어느 정도까지의) 단맛에 대해서는 좋은 것으로 반응할 준비가 된 채로 세상에 태어납니다.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">③</div>
+  <div class="special-vocab">
+    <span class="vocab-title">reference point / depend on / immediate</span>
+    <p class="vocab-desc"><b>reference point:</b> 기준점. <b>depend on:</b> ~에 의존하다/달려있다. <b>immediate:</b> 즉각적인, 직접적인.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng prep">In many situations,</span><span class="kor">많은 상황에서,</span></div>
+    <div class="unit"><span class="eng adv">however,</span><span class="kor">하지만,</span></div>
+    <div class="unit"><span class="eng subj">the boundary</span><span class="kor">경계는</span></div>
+    <div class="unit"><span class="eng prep">between good and bad</span><span class="kor">좋음과 나쁨 사이의</span></div>
+    <div class="unit"><span class="eng verb">is</span><span class="kor">~이다</span></div>
+    <div class="unit"><span class="eng comp">a reference point</span><span class="kor">기준점</span></div>
+    <div class="clause adj-cl">
+        <span class="clause-label">형용사절</span>
+        <div class="unit"><span class="eng subj">that</span><span class="kor">그것은</span></div>
+        <div class="unit"><span class="eng verb">changes</span><span class="kor">변하고</span></div>
+        <div class="unit"><span class="eng adv">over time</span><span class="kor">시간에 따라</span></div>
+        <div class="unit"><span class="eng conj">and</span><span class="kor">그리고</span></div>
+        <div class="unit"><span class="eng verb">depends on</span><span class="kor">~에 달려 있다</span></div>
+        <div class="unit"><span class="eng obj">the immediate circumstances.</span><span class="kor">즉각적인 상황에.</span></div>
+    </div>
+  </div>
+  <div class="full-kor">하지만 많은 상황에서 좋음과 나쁨 사이의 경계는 시간에 따라 변하고 즉각적인 상황에 따라 달라지는 기준점입니다.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">④</div>
+  <div class="special-vocab">
+    <span class="vocab-title">inadequately / pouring / soaked</span>
+    <p class="vocab-desc"><b>inadequately:</b> 부적절하게, 불충분하게. <b>pouring:</b> 쏟아지는, 퍼붓는. <b>soaked:</b> 흠뻑 젖은.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng verb">Imagine</span><span class="kor">상상해 보라</span></div>
+    <div class="clause noun-cl">
+        <span class="clause-label">명사절 (O)</span>
+        <div class="unit"><span class="eng conj">that</span><span class="kor">~라는 것을</span></div>
+        <div class="unit"><span class="eng subj">you</span><span class="kor">당신이</span></div>
+        <div class="unit"><span class="eng verb">are</span><span class="kor">있다고</span></div>
+        <div class="unit"><span class="eng adv">out in the country</span><span class="kor">야외에</span></div>
+        <div class="unit"><span class="eng prep">on a cold night,</span><span class="kor">추운 밤에,</span></div>
+        <div class="unit"><span class="eng adv">inadequately dressed</span><span class="kor">얇게 옷을 입은 채</span></div>
+        <div class="unit"><span class="eng prep">for the pouring rain,</span><span class="kor">쏟아지는 빗속에서,</span></div>
+        <div class="unit"><span class="eng subj">your clothes</span><span class="kor">당신의 옷이</span></div>
+        <div class="unit"><span class="eng verb">soaked.</span><span class="kor">흠뻑 젖은 채로.</span></div>
+    </div>
+  </div>
+  <div class="full-kor">쏟아지는 비에 옷이 흠뻑 젖은 채로 얇은 옷만 걸치고 추운 밤 야외에 있다고 상상해 보십시오.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">⑤</div>
+  <div class="special-vocab">
+    <span class="vocab-title">stinging cold / misery</span>
+    <p class="vocab-desc"><b>stinging cold:</b> 살을 에는 듯한 추위. <b>misery:</b> 비참함, 고통.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">A stinging cold wind</span><span class="kor">살을 에는 듯한 찬 바람이</span></div>
+    <div class="unit"><span class="eng verb">completes</span><span class="kor">완성한다(극에 달하게 한다)</span></div>
+    <div class="unit"><span class="eng obj">your misery.</span><span class="kor">당신의 비참함을.</span></div>
+  </div>
+  <div class="full-kor">살을 에는 듯한 찬 바람이 당신의 비참함을 완성합니다.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">⑥</div>
+  <div class="special-vocab">
+    <span class="vocab-title">wander / shelter / elements</span>
+    <p class="vocab-desc"><b>wander:</b> 헤매다, 배회하다. <b>shelter:</b> 은신처, 피난처. <b>elements:</b> (자연) 악천후, 요소.</p>
+  </div>
+  <div class="slash-line">
+    <div class="clause adv-cl">
+        <span class="clause-label">부사절 (시간)</span>
+        <div class="unit"><span class="eng conj">As</span><span class="kor">~함에 따라</span></div>
+        <div class="unit"><span class="eng subj">you</span><span class="kor">당신이</span></div>
+        <div class="unit"><span class="eng verb">wander around,</span><span class="kor">주변을 헤맴에 따라,</span></div>
+    </div>
+    <div class="unit"><span class="eng subj">you</span><span class="kor">당신은</span></div>
+    <div class="unit"><span class="eng verb">find</span><span class="kor">발견한다</span></div>
+    <div class="unit"><span class="eng obj">a large rock</span><span class="kor">큰 바위를</span></div>
+    <div class="clause adj-cl">
+        <span class="clause-label">형용사절</span>
+        <div class="unit"><span class="eng subj">that</span><span class="kor">그것은</span></div>
+        <div class="unit"><span class="eng verb">provides</span><span class="kor">제공한다</span></div>
+        <div class="unit"><span class="eng obj">some shelter</span><span class="kor">약간의 은신처를</span></div>
+        <div class="unit"><span class="eng prep">from the fury of the elements.</span><span class="kor">자연(악천후)의 맹위로부터.</span></div>
+    </div>
+  </div>
+  <div class="full-kor">주변을 헤매다 당신은 악천후의 맹위로부터 약간의 피난처를 제공해 주는 큰 바위를 발견합니다.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">⑦</div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">The biologist Michel Cabanac</span><span class="kor">생물학자 미셸 카바낙은</span></div>
+    <div class="unit"><span class="eng verb">would call</span><span class="kor">부를 것이다</span></div>
+    <div class="unit"><span class="eng obj">the experience [of that moment]</span><span class="kor">[그 순간의] 경험을</span></div>
+    <div class="unit"><span class="eng comp">intensely pleasurable</span><span class="kor">강렬하게 즐거운 것으로</span></div>
+    <div class="clause adv-cl">
+        <span class="clause-label">부사절 (이유)</span>
+        <div class="unit"><span class="eng conj">because</span><span class="kor">왜냐하면</span></div>
+        <div class="unit"><span class="eng subj">it</span><span class="kor">그것이</span></div>
+        <div class="unit"><span class="eng verb">functions,</span><span class="kor">기능하기 때문이다,</span></div>
+        <div class="unit"><span class="eng adv">to indicate</span><span class="kor">나타내기 위해</span></div>
+        <div class="unit"><span class="eng obj">the direction of [a biologically significant improvement of circumstances].</span><span class="kor">[생물학적으로 중요한 상황의 개선]의 방향을.</span></div>
+    </div>
+  </div>
+  <div class="full-kor">그 순간의 경험은 생물학적으로 중요한 상황 개선의 방향을 나타내므로 매우 즐겁게 느껴집니다.</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">⑧</div>
+  <div class="special-vocab">
+    <span class="vocab-title">shivering / shelter</span>
+    <p class="vocab-desc"><b>shivering:</b> 몸을 떨고 있는. <b>shelter:</b> 은신처, 피난처.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">The pleasant relief</span><span class="kor">그 즐거운 안도감은</span></div>
+    <div class="unit"><span class="eng verb">will not last</span><span class="kor">지속되지 않을 것이다</span></div>
+    <div class="unit"><span class="eng adv">very long,</span><span class="kor">매우 오래,</span></div>
+    <div class="unit"><span class="eng conj">and</span><span class="kor">그리고</span></div>
+    <div class="unit"><span class="eng subj">you</span><span class="kor">당신은</span></div>
+    <div class="unit"><span class="eng verb">will soon be shivering</span><span class="kor">곧 떨고 있을 것이다</span></div>
+    <div class="unit"><span class="eng prep">behind the rock again,</span><span class="kor">바위 뒤에서 다시,</span></div>
+    <div class="unit"><span class="eng adv">driven by your renewed suffering</span><span class="kor">다시 시작된 고통에 이끌려</span></div>
+    <div class="unit"><span class="eng adv">to seek better shelter.</span><span class="kor">더 나은 피난처를 찾기 위해.</span></div>
+  </div>
+  <div class="full-kor">안도감은 잠시뿐이며, 다시 추위에 떨며 더 나은 피난처를 찾게 될 것입니다.</div>
+</div>
+
+<div class="teacher-min-box">
+  <div class="teacher-min-title">to a ~ degree / to a ~ point</div>
+  <div class="teacher-min-content">
+    애들아, 독해 지문에서 <b>degree</b>나 <b>point</b>는 '어떤 정도나 단계'를 뜻해. <br>
+    본문에 나온 <b>up to a point</b>는 '어느 정도까지는'이란 뜻이지? <br><br>
+    편입에서 진짜 많이 나오는 구문 딱 정리해줄게!<br>
+    1. <b>to a remarkable degree</b>: 눈에 띌 정도로, 매우 (Remarkably)<br>
+    2. <b>to some degree / to a certain degree</b>: 어느 정도까지는 (To an extent)<br>
+    3. <b>to a great degree</b>: 상당히 많이 <br><br>
+    <b>Degree</b> 자리에 <b>extent</b>를 써도 똑같은 뜻이야. "어느 수준/범위까지"라고 뉘앙스를 잡으면 끝!
+  </div>
+</div>
+
+<div class="glossary" style="background: var(--bg-card); border: 1px solid var(--border); padding: 25px; border-radius: 12px; margin-top: 40px;">
+  <div style="color: var(--cyan); font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; text-align: center; border-bottom: 1px solid var(--border); padding-bottom: 10px;">VOCABULARY CHECK</div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px;">
+    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #252840; padding: 4px 0;"><span style="color: var(--orange); font-weight: 600;">permanent</span><span style="color: #aaa; font-size: 0.85rem;">영구적인</span></div>
+    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #252840; padding: 4px 0;"><span style="color: var(--orange); font-weight: 600;">impartially</span><span style="color: #aaa; font-size: 0.85rem;">공평하게, 객관적으로</span></div>
+    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #252840; padding: 4px 0;"><span style="color: var(--orange); font-weight: 600;">inclination</span><span style="color: #aaa; font-size: 0.85rem;">경향, 성향</span></div>
+  </div>
+</div>
+
+<div class="footer">© English Lab 민쌤영어 · Pop-Up 독해형 논리 시리즈</div>
+
+</div>
+</body>
+</html>

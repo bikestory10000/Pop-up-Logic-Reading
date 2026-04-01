@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pop-Up 독해형 논리 | Evolutionary Biology & Environment</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0f1019;
+    --bg-card: #161822;
+    --bg-card2: #1b1e2e;
+    --border: #252840;
+    --cyan: #00d2ff;
+    --gold: #ffd43b;
+    --coral: #ff6b6b;
+    --green: #51cf66;
+    --pink: #f783ac;
+    --purple: #b197fc;
+    --orange: #ffa94d;
+    --text: #ccc;
+    --text-dim: #555;
+    --text-bright: #eee;
+    --red-trans: #ff6b6b22;
+    --yellow-trans: #ffd43b18;
+    --green-trans: #51cf6618;
+    --pink-trans: #f783ac1a;
+    --purple-trans: #b197fc18;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; font-size: 15px;
+  }
+
+  .page-header { text-align: center; padding: 2.5rem 1.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .page-header .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--cyan); border: 1px solid rgba(0,210,255,0.3); padding: 4px 16px; border-radius: 99px;
+    margin-bottom: 10px; background: rgba(0,210,255,0.05);
+  }
+  .page-header h1 { font-size: 1.6rem; font-weight: 900; color: var(--text-bright); margin-bottom: 6px; }
+  .page-header .sub { 
+    font-size: 0.85rem; font-weight: 500; color: var(--purple); 
+    background: rgba(177, 151, 252, 0.1); display: inline-block; padding: 2px 10px; border-radius: 4px;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 18px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; font-size: 0.72rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; color: #999; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .sent-block {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 24px; margin-bottom: 16px; position: relative;
+  }
+  .sent-num {
+    position: absolute; top: -12px; left: 20px; width: 28px; height: 28px;
+    background: var(--cyan); color: var(--bg); font-weight: 900; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  }
+
+  .grammar-notes { margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .g-note {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem;
+    padding: 3px 10px; border-radius: 6px; font-weight: 500;
+  }
+  .g-note.red { background: var(--red-trans); color: var(--coral); }
+  .g-note.gold { background: var(--yellow-trans); color: var(--gold); }
+  .g-note.green { background: var(--green-trans); color: var(--green); }
+  .g-note.pink { background: var(--pink-trans); color: var(--pink); }
+  .g-note.purple { background: var(--purple-trans); color: var(--purple); }
+
+  .special-vocab {
+    margin: 10px 0 15px; padding: 12px; background: rgba(255, 212, 59, 0.05); border: 1px solid rgba(255, 212, 59, 0.2); border-radius: 8px;
+  }
+  .vocab-title { font-weight: 700; color: var(--gold); font-size: 0.82rem; margin-bottom: 4px; display: block; }
+  .vocab-desc { font-size: 0.78rem; color: #bbb; line-height: 1.5; }
+
+  .teacher-min-box {
+    background: linear-gradient(145deg, #1b1e2e, #161822);
+    border: 1px solid var(--cyan);
+    border-radius: 14px; padding: 24px 20px; margin-bottom: 24px; position: relative;
+  }
+  .teacher-min-title { font-size: 1.05rem; font-weight: 900; color: var(--cyan); margin-bottom: 12px; }
+  .teacher-min-content { font-size: 0.95rem; color: #ddd; line-height: 1.7; }
+  .teacher-min-content b { color: var(--gold); font-weight: 700; }
+
+  .slash-line { display: flex; flex-wrap: wrap; gap: 2px 0; margin-bottom: 4px; align-items: flex-end; }
+  .unit { display: inline-flex; flex-direction: column; align-items: center; margin-right: 4px; margin-bottom: 6px; }
+  .unit .eng { font-size: 1.02rem; color: var(--text-bright); line-height: 1.5; padding: 2px 4px; border-radius: 4px; white-space: nowrap; }
+  .unit .kor { font-size: 0.72rem; color: #888; line-height: 1.3; margin-top: 1px; white-space: nowrap; }
+
+  .eng.subj { color: var(--coral); border-bottom: 2px solid var(--coral); font-weight: 700; }
+  .eng.verb { color: var(--cyan); border-bottom: 2px solid var(--cyan); font-weight: 700; }
+  .eng.obj { color: var(--gold); border-bottom: 2px solid var(--gold); font-weight: 600; }
+  .eng.comp { color: var(--green); border-bottom: 2px solid var(--green); font-weight: 600; }
+  .eng.conj { background: rgba(247,131,172,0.15); color: var(--pink); font-weight: 600; border-radius: 4px; }
+  .eng.prep { color: #aaa; }
+  .eng.adv { color: var(--purple); }
+
+  .clause { display: inline-flex; flex-wrap: wrap; align-items: flex-end; position: relative; padding: 4px 6px 6px; margin: 4px 2px 6px; border-radius: 8px; gap: 2px 0; }
+  .clause-label { position: absolute; top: -10px; left: 8px; font-size: 0.6rem; font-weight: 700; padding: 0px 7px; border-radius: 4px; line-height: 1.5; z-index: 1; white-space: nowrap; }
+  .clause.noun-cl { background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.2); border-style: dashed; }
+  .clause.noun-cl > .clause-label { background: rgba(0, 210, 255, 0.15); color: var(--cyan); }
+  .clause.adj-cl { background: rgba(247, 131, 172, 0.06); border: 1px solid rgba(247, 131, 172, 0.2); border-style: dashed; }
+  .clause.adj-cl > .clause-label { background: rgba(247, 131, 172, 0.15); color: var(--pink); }
+  .clause.adv-cl { background: rgba(177, 151, 252, 0.06); border: 1px solid rgba(177, 151, 252, 0.2); border-style: dashed; }
+  .clause.adv-cl > .clause-label { background: rgba(177, 151, 252, 0.15); color: var(--purple); }
+
+  .parallel-inline { color: var(--green); font-weight: 800; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; margin: 0 4px; }
+
+  .full-kor { margin-top: 10px; padding: 10px 14px; background: rgba(0,210,255,0.05); border-left: 3px solid var(--cyan); border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #9ab; line-height: 1.7; }
+  .full-kor::before { content: '해석'; display: inline-block; font-size: 0.65rem; font-weight: 700; color: var(--cyan); background: rgba(0,210,255,0.1); padding: 1px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+
+  .tree-v2 { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 15px; }
+  .tree-node { display: flex; align-items: stretch; gap: 10px; margin-bottom: 8px; }
+  .node-card { flex: 1; background: var(--bg-card2); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 10px 15px; display: flex; align-items: center; gap: 12px; }
+  .node-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; min-width: 45px; text-align: center; }
+  .node-tag.s { background: rgba(255,107,107,0.15); color: var(--coral); }
+  .node-tag.v { background: rgba(0,210,255,0.15); color: var(--cyan); }
+  .node-tag.o { background: rgba(255,212,59,0.15); color: var(--gold); }
+  .node-tag.c { background: rgba(81,207,102,0.15); color: var(--green); }
+  .node-tag.m { background: rgba(177,151,252,0.15); color: var(--purple); }
+  .node-text { font-size: 0.88rem; color: var(--text-bright); }
+  .indent-1 { margin-left: 30px; }
+
+  .footer { text-align: center; padding: 2rem 1rem; font-size: 0.65rem; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="tag">Biology & Evolution</div>
+  <h1>Hardwired Desires & Environments</h1>
+  <div class="sub">구문 분석 시리즈 | 민쌤영어</div>
+</div>
+
+<div class="container">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div> 주어 S</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div> 동사 V</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> 목적어 O</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> 보어 C</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div> 접속사/절</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> 수식어 M</div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">1</div>
+  <div class="grammar-notes">
+    <span class="g-note red">be hardwired to-v: ~하도록 타고나다(고정되다).</span>
+    <span class="g-note pink">to crave... and take...: crave와 take가 to에 걸리는 병렬 구조.</span>
+    <span class="g-note purple">whenever we can: 양보/시간의 부사절 (~할 때마다).</span>
+  </div>
+  <div class="special-vocab">
+    <span class="vocab-title">hardwired / crave / scarcity / excess</span>
+    <p class="vocab-desc"><b>hardwired:</b> 내장된, 타고난. <b>crave:</b> 갈망하다. <b>scarcity:</b> 부족, 결핍. <b>excess:</b> 과잉, 초과.</p>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng conj">And</span><span class="kor">그리고</span></div>
+    <div class="unit"><span class="eng subj">we</span><span class="kor">우리는</span></div>
+    <div class="unit"><span class="eng verb">'re</span><span class="kor">~이다</span></div>
+    <div class="unit"><span class="eng adv">genetically</span><span class="kor">유전적으로</span></div>
+    <div class="unit"><span class="eng comp">hardwired</span><span class="kor">내장된(타고난)</span></div>
+    <div class="clause adv-cl">
+      <span class="clause-label">형용사 수식 (to부정사)</span>
+      <div class="unit"><span class="eng prep">to</span><span class="kor">~하도록</span></div>
+      <div class="parallel-inline">[V병렬1]</div>
+      <div class="unit"><span class="eng verb">crave</span><span class="kor">갈망하도록</span></div>
+      <div class="parallel-inline">[O병렬]</div>
+      <div class="unit"><span class="eng obj">fat and salt and sugar</span><span class="kor">지방과 소금과 설탕을</span></div>
+      <div class="unit"><span class="eng conj">and</span><span class="kor">그리고</span></div>
+      <div class="parallel-inline">[V병렬2]</div>
+      <div class="unit"><span class="eng verb">take</span><span class="kor">취하도록</span></div>
+      <div class="unit"><span class="eng obj">rest</span><span class="kor">휴식을</span></div>
+      <div class="clause adv-cl">
+        <span class="clause-label">부사절</span>
+        <div class="unit"><span class="eng conj">whenever</span><span class="kor">~할 때마다</span></div>
+        <div class="unit"><span class="eng subj">we</span><span class="kor">우리가</span></div>
+        <div class="unit"><span class="eng verb">can.</span><span class="kor">할 수 있을(때마다).</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="full-kor">그리고 우리는 지방, 소금, 설탕을 갈망하고 기회가 있을 때마다 휴식을 취하도록 유전적으로 설계되어 있습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">we</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag v">V</span><span class="node-text">are (be동사)</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag c">C</span><span class="node-text">hardwired (형용사 보어)</span></div></div>
+    <div class="tree-node indent-1"><div class="node-card"><span class="node-tag m">M</span><span class="node-text">to crave... and take... [형용사 수식]</span></div></div>
+  </div>
+</div>
+
+<div class="sent-block">
+  <div class="sent-num">2</div>
+  <div class="grammar-notes">
+    <span class="g-note purple">in this environment [of...]: 장소의 전치사구.</span>
+    <span class="g-note pink">and: 중문(Compound sentence)을 연결하는 등위 접속사.</span>
+  </div>
+  <div class="slash-line">
+    <div class="unit"><span class="eng subj">We</span><span class="kor">우리는</span></div>
+    <div class="unit"><span class="eng verb">evolved</span><span class="kor">진화했다</span></div>
+    <div class="unit"><span class="eng prep">in this environment [of hardship and scarcity],</span><span class="kor">이러한 환경 [고난과 결핍의] 속에서,</span></div>
+    <div class="unit"><span class="eng conj">and</span><span class="kor">그리고</span></div>
+    <div class="unit"><span class="eng adv">now</span><span class="kor">이제</span></div>
+    <div class="unit"><span class="eng subj">we</span><span class="kor">우리는</span></div>
+    <div class="unit"><span class="eng verb">live</span><span class="kor">살고 있다</span></div>
+    <div class="unit"><span class="eng prep">in this environment [of ease and excess].</span><span class="kor">이러한 환경 [안락함과 과잉의] 속에서.</span></div>
+  </div>
+  <div class="full-kor">우리는 고난과 결핍의 환경에서 진화해 왔지만, 이제는 안락함과 과잉의 환경에서 살고 있습니다.</div>
+  <div class="tree-v2">
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">We</span><span class="node-tag v">V</span><span class="node-text">evolved</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag conj">AND</span><span class="node-text">(문장 연결)</span></div></div>
+    <div class="tree-node"><div class="node-card"><span class="node-tag s">S</span><span class="node-text">we</span><span class="node-tag v">V</span><span class="node-text">live</span></div></div>
+  </div>
+</div>
+
+
+<div class="footer">© English Lab 민쌤영어 · Pop-Up 독해형 논리 시리즈</div>
+
+</div>
+</body>
+</html>
